@@ -62,6 +62,11 @@ ul{list-style:none}
 /* ── FADE-IN ANIMATION ── */
 .fade-in{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .fade-in.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fade-in{opacity:1;transform:none;transition:none}
+  .ticker-track,.hero-dotgrid,.hero-badge .dot,.chip,.hero-scan{animation:none}
+}
 
 /* ── NAV ── */
 .nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all .4s var(--ease)}
@@ -111,12 +116,13 @@ ul{list-style:none}
 @keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
 /* ── STATS BAR ── */
-.stats{background:var(--gray-dark);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
-.stats .container{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:40px 24px}
+.stats{background:var(--gray-dark);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);overflow:hidden}
+.stats .container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:40px 24px}
 @media(min-width:960px){.stats .container{grid-template-columns:repeat(4,1fr);padding:48px 48px}}
 .stat{text-align:center}
 .stat-num{font-family:var(--font-head);font-weight:800;font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.02em;color:var(--cyan);line-height:1.2}
 .stat-label{font-size:.85rem;color:var(--gray-mid);margin-top:4px}
+@media(max-width:480px){.stat-num{font-size:1.3rem}}
 
 /* ── TICKER ── */
 .ticker{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.04);padding:20px 0;overflow:hidden}
@@ -167,18 +173,54 @@ ul{list-style:none}
 .step h3{font-family:var(--font-head);font-weight:700;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:8px}
 .step p{font-size:.95rem;color:var(--gray-mid);line-height:1.65}
 
-/* ── RESULTS ── */
-.results{background:var(--white);color:var(--navy)}
-.results .container{display:grid;gap:48px;align-items:center}
-@media(min-width:960px){.results .container{grid-template-columns:1fr 1fr;gap:64px}}
-.results-img{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3}
-.results-img img{width:100%;height:100%;object-fit:cover}
-.results-cards{display:grid;gap:20px}
-.result-card{background:var(--gray-light);border-radius:var(--radius);padding:28px;border:1px solid var(--border);transition:all .3s var(--ease)}
-.result-card:hover{border-color:rgba(37,99,235,.25);box-shadow:0 4px 20px rgba(37,99,235,.08)}
-.result-metric{font-family:var(--font-head);font-weight:800;font-size:1.6rem;letter-spacing:-.02em;color:var(--blue);margin-bottom:6px}
-.result-card h4{font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--navy);margin-bottom:4px}
-.result-card p{font-size:.85rem;color:var(--gray-mid);line-height:1.6}
+/* ── REAL CASES ── */
+.cases{background:var(--white);color:var(--navy)}
+.cases .section-header{max-width:760px;margin-bottom:48px}
+.cases-intro{font-size:1rem;color:var(--gray-mid);line-height:1.75;margin-top:18px;max-width:680px}
+.cases-grid{display:grid;gap:20px}
+@media(min-width:760px){.cases-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.cases-grid{grid-template-columns:repeat(3,1fr)}}
+.case-card{position:relative;display:flex;flex-direction:column;min-height:100%;background:var(--gray-light);border:1px solid var(--border);border-radius:var(--radius-lg);padding:30px;overflow:hidden;transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.case-card::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--blue),var(--cyan));opacity:0;transition:opacity .35s var(--ease)}
+.case-card:hover{transform:translateY(-4px);border-color:rgba(37,99,235,.25);box-shadow:0 16px 40px rgba(15,23,42,.08)}
+.case-card:hover::before{opacity:1}
+.case-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.case-number{font-family:var(--font-head);font-weight:800;font-size:.8rem;letter-spacing:.1em;color:rgba(37,99,235,.55)}
+.case-status{display:inline-flex;align-items:center;gap:7px;border-radius:100px;padding:6px 11px;font-size:.72rem;font-weight:600;white-space:nowrap}
+.case-status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.case-status-complete{color:#047857;background:#ECFDF5;border:1px solid #A7F3D0}
+.case-status-progress{color:#0369A1;background:#F0F9FF;border:1px solid #BAE6FD}
+.case-sector{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.case-card h3{font-family:var(--font-head);font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;color:var(--navy);margin-bottom:8px}
+.case-project{font-size:.86rem;font-weight:600;color:var(--gray-dark);margin-bottom:18px}
+.case-card p{font-size:.9rem;color:var(--gray-mid);line-height:1.7;margin-bottom:24px}
+.case-source{display:inline-flex;align-items:center;gap:7px;width:max-content;margin-top:auto;font-size:.82rem;font-weight:600;color:var(--blue);transition:gap .25s var(--ease),color .25s}
+.case-source:hover{gap:10px;color:#1d4ed8}
+.case-source svg{width:15px;height:15px}
+.cases-note{display:flex;align-items:flex-start;gap:10px;margin-top:24px;color:var(--gray-mid);font-size:.78rem;line-height:1.6}
+.cases-note svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--blue)}
+
+/* ── FOR WHO ── */
+.for-who{background:var(--white);color:var(--navy);padding-top:0}
+.for-who .section-header{max-width:720px;margin-bottom:40px}
+.for-who-intro{font-size:1rem;color:var(--gray-mid);line-height:1.75;margin-top:18px;max-width:640px}
+.for-who-grid{display:grid;gap:16px}
+@media(min-width:680px){.for-who-grid{grid-template-columns:repeat(2,1fr)}}
+.for-who-item{display:flex;align-items:flex-start;gap:16px;padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--gray-light)}
+.for-who-icon{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:rgba(37,99,235,.09);color:var(--blue)}
+.for-who-icon svg{width:18px;height:18px}
+.for-who-item p{font-size:.94rem;font-weight:500;line-height:1.55;color:var(--gray-dark)}
+
+/* ── CASES CTA ── */
+.cases-cta{background:var(--white);padding:0 0 80px}
+@media(min-width:960px){.cases-cta{padding-bottom:120px}}
+.cases-cta-box{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:32px;border-radius:var(--radius-lg);background:var(--navy);overflow:hidden}
+.cases-cta-box::after{content:'';position:absolute;right:-100px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.18),transparent 68%);pointer-events:none}
+.cases-cta-copy{position:relative;z-index:1;max-width:690px}
+.cases-cta-copy h3{font-family:var(--font-head);font-weight:800;font-size:clamp(1.35rem,2.5vw,1.85rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.cases-cta-copy p{font-size:.94rem;color:var(--gray-mid);line-height:1.65}
+.cases-cta .btn{position:relative;z-index:1;flex:0 0 auto}
+@media(min-width:800px){.cases-cta-box{flex-direction:row;align-items:center;justify-content:space-between;padding:40px 44px}}
 
 /* ── FAQ ── */
 .faq{background:var(--gray-light);color:var(--navy)}
@@ -235,9 +277,9 @@ ul{list-style:none}
     <div class="nav-links">
       <a href="#servicios">Servicios</a>
       <a href="#proceso">Proceso</a>
-      <a href="#resultados">Resultados</a>
+      <a href="#casos">Casos reales</a>
       <a href="#faq">FAQ</a>
-      <a href="https://wa.me/5493513581965?text=Necesito%20una%20cotización%20para%20un%20proyecto" class="nav-cta" target="_blank" rel="noopener">Contactar →</a>
+      <a href="https://wa.me/5493513581965?text=Quiero%20conversar%20sobre%20un%20proceso%20de%20mi%20empresa" class="nav-cta" target="_blank" rel="noopener">Conversar →</a>
     </div>
     <button class="nav-mobile-btn" aria-label="Menú" onclick="this.classList.toggle('open')">
       <span></span><span></span><span></span>
@@ -253,15 +295,15 @@ ul{list-style:none}
   </div>
   <div class="container">
     <div class="hero-content fade-in">
-      <div class="hero-badge"><span class="dot"></span> Aceptando proyectos Q2 2026</div>
-      <h1>Cada hora manual es <em>dinero que tu negocio pierde</em></h1>
-      <p class="hero-sub">Software, automatización y consultoría para PyMEs que quieren escalar sin sumar gente. Base Córdoba, servicio remoto en toda Argentina.</p>
+      <div class="hero-badge"><span class="dot"></span> Software pensado desde la operación</div>
+      <h1>Software a medida para <em>ordenar cómo trabaja tu empresa</em></h1>
+      <p class="hero-sub">Primero entendemos tu negocio, sus procesos y sus puntos de fricción. Después construimos la herramienta que tu equipo necesita para ordenar la operación y trabajar con más claridad.</p>
       <div class="hero-buttons">
-        <a href="https://wa.me/5493513581965?text=Necesito%20una%20cotización%20para%20un%20proyecto" class="btn btn-primary" target="_blank" rel="noopener">
-          Pedir cotización
+        <a href="https://wa.me/5493513581965?text=Quiero%20conversar%20sobre%20un%20proceso%20de%20mi%20empresa" class="btn btn-primary" target="_blank" rel="noopener">
+          Primera conversación operativa
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+        <a href="#casos" class="btn btn-outline">Ver casos reales</a>
       </div>
     </div>
     <div class="hero-visual fade-in" style="transition-delay:.15s">
@@ -275,11 +317,11 @@ ul{list-style:none}
       </div>
       <div class="chip chip-2">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        +35% conversión
+        CRM a medida
       </div>
       <div class="chip chip-3">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        72hs operativo
+        Procesos documentados
       </div>
     </div>
   </div>
@@ -288,10 +330,10 @@ ul{list-style:none}
 <!-- STATS BAR -->
 <section class="stats">
   <div class="container">
-    <div class="stat fade-in"><div class="stat-num">0 hs/sem</div><div class="stat-label">Carga manual eliminada</div></div>
-    <div class="stat fade-in" style="transition-delay:.08s"><div class="stat-num">+35%</div><div class="stat-label">Conversión promedio</div></div>
-    <div class="stat fade-in" style="transition-delay:.16s"><div class="stat-num">72 hs</div><div class="stat-label">De cero a operativo</div></div>
-    <div class="stat fade-in" style="transition-delay:.24s"><div class="stat-num">80%</div><div class="stat-label">Clientes remotos</div></div>
+    <div class="stat fade-in"><div class="stat-num">A medida</div><div class="stat-label">Sistemas adaptados al negocio</div></div>
+    <div class="stat fade-in" style="transition-delay:.08s"><div class="stat-num">Integrado</div><div class="stat-label">Información en un solo lugar</div></div>
+    <div class="stat fade-in" style="transition-delay:.16s"><div class="stat-num">Operativo</div><div class="stat-label">Herramientas para el trabajo diario</div></div>
+    <div class="stat fade-in" style="transition-delay:.24s"><div class="stat-num">Acompañado</div><div class="stat-label">Implementación y soporte</div></div>
   </div>
 </section>
 
@@ -393,8 +435,8 @@ ul{list-style:none}
       <div>
         <div class="step">
           <div class="step-num">01</div>
-          <h3>Diagnóstico gratuito</h3>
-          <p>Llamada de 30 minutos para entender tu operación. Sin compromiso, sin letra chica.</p>
+          <h3>Primera conversación operativa</h3>
+          <p>Revisamos cómo trabaja tu empresa, dónde se traba la operación y qué tendría sentido ordenar. Sin compromiso.</p>
         </div>
         <div class="step">
           <div class="step-num">02</div>
@@ -411,31 +453,106 @@ ul{list-style:none}
   </div>
 </section>
 
-<!-- RESULTS -->
-<section class="results section-pad" id="resultados">
+<!-- REAL CASES -->
+<section class="cases section-pad" id="casos">
   <div class="container">
-    <div class="results-img fade-in">
-      <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800&q=85&fit=crop&auto=format" alt="Dashboard moderno con métricas de negocio" loading="lazy" width="800" height="600">
+    <div class="section-header fade-in">
+      <div class="section-label">Casos reales</div>
+      <h2 class="section-title">Negocios reales. Sistemas pensados desde su operación.</h2>
+      <p class="cases-intro">Entendemos cómo trabaja cada empresa y convertimos sus procesos propios en herramientas concretas para ordenar información, seguimiento y gestión cotidiana.</p>
     </div>
-    <div class="results-cards">
-      <div class="fade-in">
-        <div class="section-label">Resultados</div>
-        <h2 class="section-title" style="margin-bottom:32px">Números reales,<br>clientes reales</h2>
+
+    <div class="cases-grid">
+      <article class="case-card fade-in">
+        <div class="case-top">
+          <span class="case-number">CASO 01</span>
+          <span class="case-status case-status-complete">Completado</span>
+        </div>
+        <div class="case-sector">Importación y comercialización</div>
+        <h3>Cotral Chile</h3>
+        <div class="case-project">CRM personalizado</div>
+        <p>Una empresa de insumos para pastelería y repostería necesitaba ordenar su gestión comercial según su forma real de trabajar. Desarrollamos un CRM para centralizar clientes, oportunidades y seguimiento comercial.</p>
+        <a class="case-source" href="https://www.cotralchile.com/" target="_blank" rel="noopener noreferrer" aria-label="Conocer Cotral Chile, abre en una pestaña nueva">
+          Conocer la empresa
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <article class="case-card fade-in" style="transition-delay:.08s">
+        <div class="case-top">
+          <span class="case-number">CASO 02</span>
+          <span class="case-status case-status-complete">Completado</span>
+        </div>
+        <div class="case-sector">Comercialización de vehículos</div>
+        <h3>Pallas - MG</h3>
+        <div class="case-project">Airtable financiero</div>
+        <p>Implementamos una herramienta interna en Airtable para centralizar información financiera, ordenar el seguimiento y dar mayor claridad a la gestión administrativa cotidiana.</p>
+        <!-- Referencia pública consultada: https://www.dateas.com/es/empresa/pallas-mg-capital-sa-30718932498 -->
+      </article>
+
+      <article class="case-card fade-in" style="transition-delay:.16s">
+        <div class="case-top">
+          <span class="case-number">CASO 03</span>
+          <span class="case-status case-status-progress">En implementación</span>
+        </div>
+        <div class="case-sector">Peritajes y gestión de siniestros</div>
+        <h3>Estudio ByA</h3>
+        <div class="case-project">Sistema interno a medida</div>
+        <p>Estamos desarrollando un sistema adaptado a sus procesos para organizar documentación y seguimiento operativo. Es una implementación en curso, construida alrededor de la dinámica propia del estudio.</p>
+        <a class="case-source" href="https://www.peritajesbya.com/" target="_blank" rel="noopener noreferrer" aria-label="Conocer Estudio ByA, abre en una pestaña nueva">
+          Conocer la empresa
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <div class="cases-note fade-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <span>Los rubros se describen a partir de información pública. Los alcances corresponden al trabajo realizado por Pragma, sin estimaciones ni métricas no verificadas.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CASES CTA -->
+<section class="cases-cta" aria-label="Conversar sobre un proceso">
+  <div class="container">
+    <div class="cases-cta-box fade-in">
+      <div class="cases-cta-copy">
+        <h3>¿Hay un proceso que hoy depende de planillas, mensajes o seguimiento manual?</h3>
+        <p>Conversemos sobre cómo funciona hoy y si una herramienta a medida puede darle orden sin forzar a tu equipo a trabajar de otra manera.</p>
       </div>
-      <div class="result-card fade-in">
-        <div class="result-metric">0 hs/semana</div>
-        <h4>Estudio contable — 8 personas</h4>
-        <p>Automatización completa de facturación. Carga manual eliminada por completo.</p>
+      <a href="https://wa.me/5493513581965?text=Quiero%20ordenar%20un%20proceso%20de%20mi%20empresa" class="btn btn-primary" target="_blank" rel="noopener">
+        Quiero ordenar un proceso de mi empresa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="for-who section-pad" id="para-quien">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Para quién es</div>
+      <h2 class="section-title">Cuando la operación creció, pero las herramientas quedaron atrás.</h2>
+      <p class="for-who-intro">Trabajamos con empresas que ya tienen una forma propia de hacer las cosas y necesitan convertirla en un sistema más claro, trazable y fácil de sostener.</p>
+    </div>
+    <div class="for-who-grid">
+      <div class="for-who-item fade-in">
+        <span class="for-who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></span>
+        <p>Empresas que operan con planillas.</p>
       </div>
-      <div class="result-card fade-in" style="transition-delay:.08s">
-        <div class="result-metric">+35% conversión</div>
-        <h4>Inmobiliaria — 3 sucursales</h4>
-        <p>Seguimiento automático de leads con WhatsApp + CRM. Más cierres, mismo equipo.</p>
+      <div class="for-who-item fade-in" style="transition-delay:.06s">
+        <span class="for-who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg></span>
+        <p>Equipos que dependen de WhatsApp y memoria.</p>
       </div>
-      <div class="result-card fade-in" style="transition-delay:.16s">
-        <div class="result-metric">72 hs operativo</div>
-        <h4>Clínica odontológica</h4>
-        <p>Sistema de turnos online desde cero. Funcionando en tres días.</p>
+      <div class="for-who-item fade-in" style="transition-delay:.12s">
+        <span class="for-who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 6 7 .9-5 4.8 1.2 6.8L12 17.3l-6.2 3.2L7 13.7 2 8.9 9 8z"/></svg></span>
+        <p>Negocios con procesos propios que no encajan en software genérico.</p>
+      </div>
+      <div class="for-who-item fade-in" style="transition-delay:.18s">
+        <span class="for-who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V10l8-5 8 5v11M9 21v-6h6v6"/></svg></span>
+        <p>PyMEs que necesitan ordenar ventas, administración o seguimiento interno.</p>
       </div>
     </div>
   </div>
@@ -471,7 +588,7 @@ ul{list-style:none}
         </div>
         <div class="faq-item fade-in" style="transition-delay:.24s">
           <button class="faq-question">¿Solo trabajan en Córdoba?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-          <div class="faq-answer"><p>Tenemos base en Córdoba pero el 80% de nuestros clientes son remotos. Trabajamos con PyMEs de todo el país.</p></div>
+          <div class="faq-answer"><p>Tenemos base en Córdoba y trabajamos de forma remota con PyMEs de todo el país.</p></div>
         </div>
       </div>
     </div>
@@ -483,9 +600,9 @@ ul{list-style:none}
   <div class="container">
     <div class="cta-final-content fade-in">
       <h2>¿Listo para dejar de hacer todo a mano?</h2>
-      <p>Escribinos por WhatsApp y en 48 horas tenés una propuesta con precio cerrado, sin compromiso.</p>
-      <a href="https://wa.me/5493513581965?text=Necesito%20una%20cotización%20para%20un%20proyecto" class="btn btn-primary" target="_blank" rel="noopener">
-        Escribir por WhatsApp
+      <p>Contanos qué parte de tu operación querés ordenar. La primera conversación es para entender el problema antes de hablar de una solución.</p>
+      <a href="https://wa.me/5493513581965?text=Quiero%20conversar%20sobre%20un%20proceso%20de%20mi%20empresa" class="btn btn-primary" target="_blank" rel="noopener">
+        Primera conversación operativa
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
@@ -502,7 +619,7 @@ ul{list-style:none}
     <div class="footer-links">
       <a href="#servicios">Servicios</a>
       <a href="#proceso">Proceso</a>
-      <a href="#resultados">Resultados</a>
+      <a href="#casos">Casos reales</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="footer-copy">© 2026 Pragma · Córdoba, Argentina</div>
