@@ -21,12 +21,14 @@ if (contactForm) {
     siniestros: "/siniestros/",
     obras: "/obras/",
     facturas: "/facturas/",
+    alianzas: "/alianzas/",
   };
   const whatsappMessages = {
-    siniestros: "Hola Tomás, quiero ver la demo para liquidadores de siniestros.",
-    obras: "Hola Tomás, quiero conversar sobre el seguimiento de nuestras obras.",
-    facturas: "Hola Tomás, quiero conversar sobre el ingreso de facturas de proveedores.",
-    crm: "Hola Tomás, quiero conversar sobre nuestro CRM.",
+    siniestros: "Hola, Pragma. Nos interesa ver la demo para liquidadores de siniestros.",
+    obras: "Hola, Pragma. Queremos conversar sobre el seguimiento de nuestras obras.",
+    facturas: "Hola, Pragma. Queremos conversar sobre el ingreso de facturas de proveedores.",
+    crm: "Hola, Pragma. Queremos conversar sobre nuestro CRM.",
+    alianzas: "Hola, Pragma. Queremos conversar sobre una colaboración en un proyecto de desarrollo.",
   };
   const interest = currentUrl.searchParams.get("interes");
   const origin = currentUrl.searchParams.get("origen");
