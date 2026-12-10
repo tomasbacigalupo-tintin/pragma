@@ -1,664 +1,160 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-AR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pragma — Software, Automatización y Consultoría para PyMEs</title>
-<meta name="description" content="Pragma transforma la operación de tu PyME con software a medida, automatización de procesos y consultoría. Base Córdoba, servicio remoto nacional.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-/* ── RESET & VARIABLES ── */
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --navy:#0D1117;
-  --blue:#2563EB;
-  --cyan:#06B6D4;
-  --white:#FFFFFF;
-  --gray-light:#F8FAFC;
-  --gray-dark:#1E293B;
-  --gray-mid:#64748B;
-  --border:#E2E8F0;
-  --font-head:'Montserrat',sans-serif;
-  --font-body:'Inter',sans-serif;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --radius:12px;
-  --radius-lg:20px;
-}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{font-family:var(--font-body);color:var(--white);background:var(--navy);overflow-x:hidden;line-height:1.6}
-img{max-width:100%;display:block}
-a{text-decoration:none;color:inherit}
-button{border:none;cursor:pointer;font-family:var(--font-body)}
-ul{list-style:none}
-
-/* ── GRAIN OVERLAY ── */
-.grain{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035}
-.grain svg{width:100%;height:100%}
-
-/* ── CUSTOM CURSOR ── */
-.cursor-dot{display:none}
-@media(pointer:fine){
-  .cursor-dot{display:block;position:fixed;width:10px;height:10px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:10000;mix-blend-mode:difference;transition:transform .15s var(--ease);transform:translate(-50%,-50%)}
-}
-
-/* ── LAYOUT UTILITIES ── */
-.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
-@media(min-width:960px){.container{padding:0 48px}}
-.section-pad{padding:80px 0}
-@media(min-width:960px){.section-pad{padding:120px 0}}
-
-/* ── BUTTONS ── */
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.938rem;padding:14px 28px;border-radius:10px;transition:all .3s var(--ease)}
-.btn-primary{background:var(--blue);color:var(--white)}
-.btn-primary:hover{background:#1d4ed8;transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,.35)}
-.btn-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.2)}
-.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
-.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
-.btn:hover svg{transform:translateX(3px)}
-
-/* ── FADE-IN ANIMATION ── */
-.fade-in{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.fade-in.visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .fade-in{opacity:1;transform:none;transition:none}
-  .ticker-track,.hero-dotgrid,.hero-badge .dot,.chip,.hero-scan{animation:none}
-}
-
-/* ── NAV ── */
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all .4s var(--ease)}
-.nav.scrolled{background:rgba(13,17,23,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);padding:12px 0}
-.nav .container{display:flex;align-items:center;justify-content:space-between}
-.nav-logo{font-family:var(--font-head);font-weight:900;font-size:1.5rem;letter-spacing:-.03em;color:var(--white)}
-.nav-logo span{color:var(--cyan)}
-.nav-links{display:none;gap:32px;align-items:center}
-@media(min-width:960px){.nav-links{display:flex}}
-.nav-links a{font-size:.875rem;font-weight:500;color:rgba(255,255,255,.6);transition:color .3s}
-.nav-links a:hover{color:var(--white)}
-.nav-cta{font-size:.875rem;font-weight:600;padding:10px 22px;border-radius:8px;background:var(--blue);color:var(--white);transition:all .3s var(--ease)}
-.nav-cta:hover{background:#1d4ed8;transform:translateY(-1px)}
-.nav-mobile-btn{display:flex;flex-direction:column;gap:5px;background:none;padding:8px}
-@media(min-width:960px){.nav-mobile-btn{display:none}}
-.nav-mobile-btn span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
-
-/* ── HERO ── */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:100px;padding-bottom:60px}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-dotgrid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px;animation:dotPulse 8s ease-in-out infinite alternate}
-@keyframes dotPulse{0%{opacity:.5}100%{opacity:1}}
-.hero-glow{position:absolute;top:-20%;right:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(37,99,235,.18) 0%,transparent 65%);pointer-events:none}
-.hero .container{position:relative;z-index:2;display:grid;gap:48px;align-items:center}
-@media(min-width:960px){.hero .container{grid-template-columns:1fr 1fr;gap:64px}}
-.hero-content{max-width:560px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.25);border-radius:100px;padding:6px 16px 6px 10px;font-size:.8rem;font-weight:500;color:var(--cyan);margin-bottom:24px}
-.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-.hero h1{font-family:var(--font-head);font-weight:900;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.03em;color:var(--white);margin-bottom:20px}
-.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-sub{font-size:clamp(1rem,1.8vw,1.15rem);color:var(--gray-mid);line-height:1.7;margin-bottom:32px;max-width:480px}
-.hero-buttons{display:flex;flex-wrap:wrap;gap:14px}
-.hero-visual{position:relative}
-.hero-img-wrap{position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3}
-.hero-img-wrap img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
-.hero-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.3) 0%,rgba(6,182,212,.15) 100%)}
-.hero-scan{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scanLine 4s linear infinite;opacity:.6}
-@keyframes scanLine{0%{top:0}100%{top:100%}}
-
-/* Floating chips */
-.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(30,41,59,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);font-size:.78rem;font-weight:500;color:var(--white);animation:chipFloat 6s ease-in-out infinite;z-index:3;white-space:nowrap}
-.chip svg{width:16px;height:16px;color:var(--cyan)}
-.chip-1{top:12%;left:-8%;animation-delay:0s}
-.chip-2{bottom:18%;right:-6%;animation-delay:-2s}
-.chip-3{top:55%;left:-12%;animation-delay:-4s}
-@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
-/* ── STATS BAR ── */
-.stats{background:var(--gray-dark);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);overflow:hidden}
-.stats .container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:40px 24px}
-@media(min-width:960px){.stats .container{grid-template-columns:repeat(4,1fr);padding:48px 48px}}
-.stat{text-align:center}
-.stat-num{font-family:var(--font-head);font-weight:800;font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.02em;color:var(--cyan);line-height:1.2}
-.stat-label{font-size:.85rem;color:var(--gray-mid);margin-top:4px}
-@media(max-width:480px){.stat-num{font-size:1.3rem}}
-
-/* ── TICKER ── */
-.ticker{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.04);padding:20px 0;overflow:hidden}
-.ticker-track{display:flex;width:max-content;animation:ticker 30s linear infinite}
-@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.ticker-item{display:flex;align-items:center;gap:10px;padding:0 32px;font-size:.9rem;font-weight:500;color:rgba(255,255,255,.35);white-space:nowrap}
-.ticker-item svg{width:18px;height:18px;color:var(--cyan);opacity:.5}
-
-/* ── SERVICES ── */
-.services{background:var(--gray-light);color:var(--navy)}
-.services .section-header{text-align:center;margin-bottom:56px}
-.section-label{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
-.section-title{font-family:var(--font-head);font-weight:800;font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.03em;color:var(--navy);line-height:1.15}
-.section-title-white{color:var(--white)}
-.services-grid{display:grid;gap:20px}
-@media(min-width:960px){.services-grid{grid-template-columns:repeat(3,1fr)}}
-.service-card{position:relative;background:var(--white);border-radius:var(--radius);padding:32px 28px;border:1px solid var(--border);overflow:hidden;transition:all .4s var(--ease)}
-.service-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.service-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
-.service-card:hover::after{transform:scaleX(1)}
-.service-icon{width:48px;height:48px;border-radius:10px;background:rgba(37,99,235,.08);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--blue)}
-.service-icon svg{width:24px;height:24px}
-.service-card h3{font-family:var(--font-head);font-weight:700;font-size:1.15rem;letter-spacing:-.02em;color:var(--navy);margin-bottom:6px}
-.service-time{font-size:.8rem;font-weight:500;color:var(--cyan);margin-bottom:12px}
-.service-card p{font-size:.9rem;color:var(--gray-mid);line-height:1.65}
-.service-wide{grid-column:1/-1}
-@media(min-width:960px){.service-wide{grid-column:span 2}}
-.service-wide-inner{display:grid;gap:24px}
-@media(min-width:640px){.service-wide-inner{grid-template-columns:1fr 1fr}}
-
-/* ── PROCESS ── */
-.process{background:var(--navy);position:relative;overflow:hidden}
-.process-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
-.process .container{position:relative;z-index:1}
-.process .section-header{text-align:center;margin-bottom:64px}
-.process-steps{display:grid;gap:48px}
-@media(min-width:960px){
-  .process-steps{grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-  .process-img-col{position:sticky;top:120px}
-}
-.process-img-col{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3}
-.process-img-col img{width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
-.step{padding:32px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.step:last-child{border-bottom:none}
-.step.visible{animation:stepSlide .6s var(--ease) forwards}
-@keyframes stepSlide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
-.step-num{font-family:var(--font-head);font-weight:900;font-size:3rem;letter-spacing:-.03em;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:12px}
-.step h3{font-family:var(--font-head);font-weight:700;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:8px}
-.step p{font-size:.95rem;color:var(--gray-mid);line-height:1.65}
-
-/* ── REAL CASES ── */
-.cases{background:var(--white);color:var(--navy)}
-.cases .section-header{max-width:760px;margin-bottom:48px}
-.cases-intro{font-size:1rem;color:var(--gray-mid);line-height:1.75;margin-top:18px;max-width:680px}
-.cases-grid{display:grid;gap:20px}
-@media(min-width:760px){.cases-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1080px){.cases-grid{grid-template-columns:repeat(3,1fr)}}
-.case-card{position:relative;display:flex;flex-direction:column;min-height:100%;background:var(--gray-light);border:1px solid var(--border);border-radius:var(--radius-lg);padding:30px;overflow:hidden;transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
-.case-card::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--blue),var(--cyan));opacity:0;transition:opacity .35s var(--ease)}
-.case-card:hover{transform:translateY(-4px);border-color:rgba(37,99,235,.25);box-shadow:0 16px 40px rgba(15,23,42,.08)}
-.case-card:hover::before{opacity:1}
-.case-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
-.case-number{font-family:var(--font-head);font-weight:800;font-size:.8rem;letter-spacing:.1em;color:rgba(37,99,235,.55)}
-.case-status{display:inline-flex;align-items:center;gap:7px;border-radius:100px;padding:6px 11px;font-size:.72rem;font-weight:600;white-space:nowrap}
-.case-status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-.case-status-complete{color:#047857;background:#ECFDF5;border:1px solid #A7F3D0}
-.case-status-progress{color:#0369A1;background:#F0F9FF;border:1px solid #BAE6FD}
-.case-sector{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
-.case-card h3{font-family:var(--font-head);font-size:1.35rem;line-height:1.2;letter-spacing:-.02em;color:var(--navy);margin-bottom:8px}
-.case-project{font-size:.86rem;font-weight:600;color:var(--gray-dark);margin-bottom:18px}
-.case-card p{font-size:.9rem;color:var(--gray-mid);line-height:1.7;margin-bottom:24px}
-.case-source{display:inline-flex;align-items:center;gap:7px;width:max-content;margin-top:auto;font-size:.82rem;font-weight:600;color:var(--blue);transition:gap .25s var(--ease),color .25s}
-.case-source:hover{gap:10px;color:#1d4ed8}
-.case-source svg{width:15px;height:15px}
-.cases-note{display:flex;align-items:flex-start;gap:10px;margin-top:24px;color:var(--gray-mid);font-size:.78rem;line-height:1.6}
-.cases-note svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:var(--blue)}
-
-/* ── FOR WHO ── */
-.for-who{background:var(--white);color:var(--navy);padding-top:0}
-.for-who .section-header{max-width:720px;margin-bottom:40px}
-.for-who-intro{font-size:1rem;color:var(--gray-mid);line-height:1.75;margin-top:18px;max-width:640px}
-.for-who-grid{display:grid;gap:16px}
-@media(min-width:680px){.for-who-grid{grid-template-columns:repeat(2,1fr)}}
-.for-who-item{display:flex;align-items:flex-start;gap:16px;padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--gray-light)}
-.for-who-icon{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:rgba(37,99,235,.09);color:var(--blue)}
-.for-who-icon svg{width:18px;height:18px}
-.for-who-item p{font-size:.94rem;font-weight:500;line-height:1.55;color:var(--gray-dark)}
-
-/* ── CASES CTA ── */
-.cases-cta{background:var(--white);padding:0 0 80px}
-@media(min-width:960px){.cases-cta{padding-bottom:120px}}
-.cases-cta-box{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:32px;border-radius:var(--radius-lg);background:var(--navy);overflow:hidden}
-.cases-cta-box::after{content:'';position:absolute;right:-100px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.18),transparent 68%);pointer-events:none}
-.cases-cta-copy{position:relative;z-index:1;max-width:690px}
-.cases-cta-copy h3{font-family:var(--font-head);font-weight:800;font-size:clamp(1.35rem,2.5vw,1.85rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
-.cases-cta-copy p{font-size:.94rem;color:var(--gray-mid);line-height:1.65}
-.cases-cta .btn{position:relative;z-index:1;flex:0 0 auto}
-@media(min-width:800px){.cases-cta-box{flex-direction:row;align-items:center;justify-content:space-between;padding:40px 44px}}
-
-/* ── FAQ ── */
-.faq{background:var(--gray-light);color:var(--navy)}
-.faq .container{display:grid;gap:48px;align-items:start}
-@media(min-width:960px){.faq .container{grid-template-columns:1fr 1fr;gap:64px}}
-.faq-img{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;position:sticky;top:120px}
-.faq-img img{width:100%;height:100%;object-fit:cover}
-.faq-content .section-header{margin-bottom:32px}
-.faq-item{border-bottom:1px solid var(--border)}
-.faq-question{width:100%;background:none;text-align:left;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--font-head);font-weight:700;font-size:1rem;letter-spacing:-.01em;color:var(--navy);cursor:pointer;transition:color .3s}
-.faq-question:hover{color:var(--blue)}
-.faq-question .icon{width:28px;height:28px;border-radius:8px;background:rgba(37,99,235,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .35s var(--ease)}
-.faq-question .icon svg{width:14px;height:14px;color:var(--blue);transition:transform .35s var(--ease)}
-.faq-item.open .faq-question .icon{background:var(--blue)}
-.faq-item.open .faq-question .icon svg{color:var(--white);transform:rotate(45deg)}
-.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
-.faq-answer p{padding:0 0 20px;font-size:.9rem;color:var(--gray-mid);line-height:1.7}
-
-/* ── CTA FINAL ── */
-.cta-final{background:var(--navy);position:relative;overflow:hidden}
-.cta-final .container{display:grid;gap:48px;align-items:center}
-@media(min-width:960px){.cta-final .container{grid-template-columns:1fr 1fr;gap:64px}}
-.cta-final-content h2{font-family:var(--font-head);font-weight:900;font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.03em;line-height:1.12;margin-bottom:16px}
-.cta-final-content p{font-size:1.05rem;color:var(--gray-mid);line-height:1.7;margin-bottom:32px;max-width:440px}
-.cta-final-img{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;position:relative}
-.cta-final-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}
-.cta-final-img::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.25),rgba(6,182,212,.1))}
-
-/* ── FOOTER ── */
-.footer{background:#080b10;padding:48px 0 32px;border-top:1px solid rgba(255,255,255,.04)}
-.footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
-.footer-logo{font-family:var(--font-head);font-weight:900;font-size:1.3rem;letter-spacing:-.03em}
-.footer-logo span{color:var(--cyan)}
-.footer-copy{font-size:.82rem;color:var(--gray-mid)}
-.footer-links{display:flex;gap:24px}
-.footer-links a{font-size:.82rem;color:var(--gray-mid);transition:color .3s}
-.footer-links a:hover{color:var(--white)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pragma | Software a medida para PyMEs en Córdoba</title>
+  <meta name="description" content="Software a medida para gestionar siniestros, obras y facturas de proveedores. Conocé trabajos reales y conversá con Tomás Bacigalupo, de Pragma.">
+  <meta name="theme-color" content="#f7f7ef">
+  <link rel="canonical" href="https://pragma-software.com.ar/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Pragma">
+  <meta property="og:title" content="Pragma · Software a medida para tu operación">
+  <meta property="og:description" content="Casos reales de gestión de siniestros, obras y facturas de proveedores.">
+  <meta property="og:url" content="https://pragma-software.com.ar/">
+  <meta property="og:image" content="https://pragma-software.com.ar/images/equipo-pragma-20261209.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/contacto.js" defer></script>
 </head>
-<body>
-
-<!-- GRAIN OVERLAY -->
-<div class="grain" aria-hidden="true">
-<svg><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noiseFilter)"/></svg>
-</div>
-
-<!-- CUSTOM CURSOR -->
-<div class="cursor-dot" aria-hidden="true"></div>
-
-<!-- NAV -->
-<nav class="nav" id="nav">
-  <div class="container">
-    <a href="#" class="nav-logo">pragma<span>.</span></a>
-    <div class="nav-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#casos">Casos reales</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://wa.me/5493513581965?text=Quiero%20conversar%20sobre%20un%20proceso%20de%20mi%20empresa" class="nav-cta" target="_blank" rel="noopener">Conversar →</a>
+<body class="home">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Pragma, inicio"><span class="brand-mark" aria-hidden="true"></span><span>pragma<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#casos">Casos reales</a>
+        <a href="#proceso">Cómo trabajo</a>
+      </nav>
+      <a class="button button-header" href="#consulta">Hablemos <span aria-hidden="true">↗</span></a>
     </div>
-    <button class="nav-mobile-btn" aria-label="Menú" onclick="this.classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
+  </header>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="hero-dotgrid"></div>
-    <div class="hero-glow"></div>
-  </div>
-  <div class="container">
-    <div class="hero-content fade-in">
-      <div class="hero-badge"><span class="dot"></span> Software pensado desde la operación</div>
-      <h1>Software a medida para <em>ordenar cómo trabaja tu empresa</em></h1>
-      <p class="hero-sub">Primero entendemos tu negocio, sus procesos y sus puntos de fricción. Después construimos la herramienta que tu equipo necesita para ordenar la operación y trabajar con más claridad.</p>
-      <div class="hero-buttons">
-        <a href="https://wa.me/5493513581965?text=Quiero%20conversar%20sobre%20un%20proceso%20de%20mi%20empresa" class="btn btn-primary" target="_blank" rel="noopener">
-          Primera conversación operativa
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="#casos" class="btn btn-outline">Ver casos reales</a>
-      </div>
-    </div>
-    <div class="hero-visual fade-in" style="transition-delay:.15s">
-      <div class="hero-img-wrap">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=85&fit=crop&auto=format" alt="Dashboard con gráficos de análisis de datos" width="1200" height="900">
-        <div class="hero-scan"></div>
-      </div>
-      <div class="chip chip-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        Facturación automática
-      </div>
-      <div class="chip chip-2">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        CRM a medida
-      </div>
-      <div class="chip chip-3">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Procesos documentados
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STATS BAR -->
-<section class="stats">
-  <div class="container">
-    <div class="stat fade-in"><div class="stat-num">A medida</div><div class="stat-label">Sistemas adaptados al negocio</div></div>
-    <div class="stat fade-in" style="transition-delay:.08s"><div class="stat-num">Integrado</div><div class="stat-label">Información en un solo lugar</div></div>
-    <div class="stat fade-in" style="transition-delay:.16s"><div class="stat-num">Operativo</div><div class="stat-label">Herramientas para el trabajo diario</div></div>
-    <div class="stat fade-in" style="transition-delay:.24s"><div class="stat-num">Acompañado</div><div class="stat-label">Implementación y soporte</div></div>
-  </div>
-</section>
-
-<!-- TICKER -->
-<section class="ticker" aria-label="Herramientas">
-  <div class="ticker-track">
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Make</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>n8n</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Zapier</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Next.js</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Python</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>PostgreSQL</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Netlify</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>OpenAI API</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Airtable</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>WhatsApp API</div>
-    <!-- duplicate for seamless loop -->
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Make</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>n8n</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Zapier</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Next.js</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Python</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>PostgreSQL</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Netlify</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>OpenAI API</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>Airtable</div>
-    <div class="ticker-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg>WhatsApp API</div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services section-pad" id="servicios">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-label">Servicios</div>
-      <h2 class="section-title">Soluciones para empresas que crecieron<br>más rápido que sus procesos</h2>
-    </div>
-    <div class="services-grid">
-      <div class="service-card fade-in">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </div>
-        <h3>Diagnóstico Operativo</h3>
-        <div class="service-time">3–5 días</div>
-        <p>Relevamiento de 90 min, mapeo de flujos actuales e informe priorizado con oportunidades de mejora concretas.</p>
-      </div>
-      <div class="service-card fade-in" style="transition-delay:.08s">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-        </div>
-        <h3>Automatización de Procesos</h3>
-        <div class="service-time">1–2 semanas</div>
-        <p>Flujos end-to-end con Make, n8n o Zapier. Integración entre sistemas, documentación completa y capacitación.</p>
-      </div>
-      <div class="service-card fade-in" style="transition-delay:.16s">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h3>Desarrollo Web</h3>
-        <div class="service-time">1–2 semanas</div>
-        <p>Sitios optimizados para SEO y conversión con WhatsApp integrado, formularios y analítica desde el día uno.</p>
-      </div>
-      <div class="service-card service-wide fade-in" style="transition-delay:.24s">
-        <div class="service-wide-inner">
-          <div>
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3>Software a Medida</h3>
-            <div class="service-time">2–4 semanas</div>
-            <p>Apps web, dashboards internos y herramientas custom. 30 días de soporte incluidos post-entrega.</p>
-          </div>
-          <div>
-            <div class="service-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Soporte Técnico Mensual</h3>
-            <div class="service-time">Plan continuo</div>
-            <p>Horas asignadas de mantenimiento preventivo, mejoras continuas y respuesta prioritaria.</p>
-          </div>
+  <main id="contenido" tabindex="-1">
+    <section class="hero shell" id="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Desarrollo a medida · Córdoba, Argentina</p>
+        <h1 id="hero-title">Tu operación, en un sistema hecho para tu equipo<span class="brand-dot">.</span></h1>
+        <p class="hero-description">Soy Tomás Bacigalupo. Desarrollo sistemas para equipos que necesitan seguir expedientes, obras o facturas sin buscar información entre planillas, carpetas y mensajes.</p>
+        <div class="hero-actions">
+          <a href="#consulta" class="button button-primary">Contame qué querés resolver <span aria-hidden="true">↗</span></a>
+          <a href="#casos" class="text-link">Ver trabajos reales <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+      <figure class="hero-visual">
+        <img src="/images/equipo-pragma-20261209.jpg" width="1400" height="933" alt="" fetchpriority="high">
+      </figure>
+    </section>
 
-<!-- PROCESS -->
-<section class="process section-pad" id="proceso">
-  <div class="process-grid-bg"></div>
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-label" style="color:var(--cyan)">Proceso</div>
-      <h2 class="section-title section-title-white">Tres pasos. Sin vueltas.</h2>
-    </div>
-    <div class="process-steps">
-      <div class="process-img-col">
-        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&fit=crop&auto=format" alt="Equipo de trabajo en reunión de planificación" loading="lazy" width="800" height="600">
+    <section id="casos" class="case-section" aria-labelledby="case-title">
+      <div class="shell">
+        <div class="section-heading" id="servicios">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Trabajos de Pragma</p>
+          <h2 id="case-title">Qué podés ver funcionando<span class="brand-dot">.</span></h2>
+        </div>
+        <div class="case-grid">
+          <article class="case case-featured">
+            <div class="case-icon" aria-hidden="true">↳</div>
+            <p class="case-sector">Estudios liquidadores</p>
+            <h3>Del siniestro al preinforme</h3>
+            <p>Armé un sistema para un estudio liquidador que integra casos con una aseguradora, reúne documentación y plazos y genera borradores de informes para revisar.</p>
+            <a class="text-link" href="/siniestros/" data-preserve-campaign>Ver el caso y probar la demo <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="case">
+            <div class="case-icon" aria-hidden="true">⌗</div>
+            <p class="case-sector">Ingeniería y obras</p>
+            <h3>Planos y entregas por obra</h3>
+            <p>Construí un ERP de obras con estados, historial, documentos, pedidos de soporte y un portal donde el cliente ve lo que el equipo comparte.</p>
+            <a class="text-link" href="/obras/" data-preserve-campaign>Ver el caso de obras <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="case">
+            <div class="case-icon" aria-hidden="true">≡</div>
+            <p class="case-sector">Agro y administración</p>
+            <h3>Facturas listas para revisar</h3>
+            <p>Desarrollé para una empresa agropecuaria un flujo que recibe facturas de proveedores, extrae los datos y prepara la carga en el sistema contable.</p>
+            <a class="text-link" href="/facturas/" data-preserve-campaign>Ver el caso de facturas <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <div class="other-work" id="para-quien">
+          <div><h3>CRM comercial a medida</h3><p>Clientes, oportunidades y seguimiento para una importadora.</p></div>
+          <div><h3>Gestión financiera interna</h3><p>Operaciones y seguimiento administrativo en Airtable para una empresa de vehículos.</p></div>
+          <a class="text-link" href="#consulta">Contame tu caso <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+    </section>
+
+    <section id="proceso" class="shell process" aria-labelledby="process-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Cómo trabajo</p>
+        <h2 id="process-title">Empecemos por una parte del trabajo<span class="brand-dot">.</span></h2>
+      </div>
+      <div class="process-steps">
+        <article><h3>Vemos cómo lo hacés hoy</h3><p>En una charla de 25 minutos elegimos un circuito y vemos qué se repite o dónde se pierde tiempo.</p></article>
+        <article><h3>Te muestro algo concreto</h3><p>Si tengo un caso parecido, lo recorremos. Si hay una mejora que vale la pena, definimos qué tiene que quedar funcionando.</p></article>
+        <article><h3>Avanzamos por etapas</h3><p>Acordamos alcance y presupuesto antes de empezar. Tu equipo valida cada etapa sobre su trabajo cotidiano.</p></article>
+      </div>
+    </section>
+
+    <section id="faq" class="shell faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Antes de la primera charla</h2>
       <div>
-        <div class="step">
-          <div class="step-num">01</div>
-          <h3>Primera conversación operativa</h3>
-          <p>Revisamos cómo trabaja tu empresa, dónde se traba la operación y qué tendría sentido ordenar. Sin compromiso.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <h3>Propuesta con precio cerrado</h3>
-          <p>Recibís un documento con alcance, plazos, inversión y entregables — todo definido antes de arrancar.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <h3>Ejecución y soporte</h3>
-          <p>Implementamos, documentamos y capacitamos. Tu equipo queda autónomo desde el primer día.</p>
-        </div>
+        <details><summary>¿Podemos seguir usando nuestro sistema?</summary><p>Sí, si el circuito lo permite. Primero reviso qué información puede entrar y salir del software que usan y qué parte conviene resolver por separado.</p></details>
+        <details><summary>¿Qué tengo que preparar para la demo?</summary><p>Con que me cuentes cómo entra un pedido y qué tiene que quedar listo alcanza. Puedo mostrarte el recorrido con datos ficticios.</p></details>
+        <details><summary>¿Hay soporte después de la entrega?</summary><p>Podemos acordar un plan de soporte para correcciones, seguimiento de integraciones y mejoras que tu equipo priorice.</p></details>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- REAL CASES -->
-<section class="cases section-pad" id="casos">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-label">Casos reales</div>
-      <h2 class="section-title">Negocios reales. Sistemas pensados desde su operación.</h2>
-      <p class="cases-intro">Entendemos cómo trabaja cada empresa y convertimos sus procesos propios en herramientas concretas para ordenar información, seguimiento y gestión cotidiana.</p>
-    </div>
-
-    <div class="cases-grid">
-      <article class="case-card fade-in">
-        <div class="case-top">
-          <span class="case-number">CASO 01</span>
-          <span class="case-status case-status-complete">Completado</span>
+    <section id="consulta" class="contact" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div class="contact-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Hablemos</p>
+          <h2 id="contact-title">¿Qué parte de tu trabajo querés ordenar?</h2>
+          <p>Contame con qué información arranca el trabajo, quién sigue y qué tiene que salir al final. Con eso ya tenemos por dónde empezar.</p>
+          <a class="button button-inverse" id="whatsapp" href="https://wa.me/5493513581965?text=Hola%20Tom%C3%A1s%2C%20quiero%20consultarte%20por%20un%20proceso%20de%20mi%20empresa." target="_blank" rel="noopener noreferrer">Escribime por WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="case-sector">Importación y comercialización</div>
-        <h3>Cotral Chile</h3>
-        <div class="case-project">CRM personalizado</div>
-        <p>Una empresa de insumos para pastelería y repostería necesitaba ordenar su gestión comercial según su forma real de trabajar. Desarrollamos un CRM para centralizar clientes, oportunidades y seguimiento comercial.</p>
-        <a class="case-source" href="https://www.cotralchile.com/" target="_blank" rel="noopener noreferrer" aria-label="Conocer Cotral Chile, abre en una pestaña nueva">
-          Conocer la empresa
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-      </article>
-
-      <article class="case-card fade-in" style="transition-delay:.08s">
-        <div class="case-top">
-          <span class="case-number">CASO 02</span>
-          <span class="case-status case-status-complete">Completado</span>
-        </div>
-        <div class="case-sector">Comercialización de vehículos</div>
-        <h3>Pallas - MG</h3>
-        <div class="case-project">Airtable financiero</div>
-        <p>Implementamos una herramienta interna en Airtable para centralizar información financiera, ordenar el seguimiento y dar mayor claridad a la gestión administrativa cotidiana.</p>
-        <!-- Referencia pública consultada: https://www.dateas.com/es/empresa/pallas-mg-capital-sa-30718932498 -->
-      </article>
-
-      <article class="case-card fade-in" style="transition-delay:.16s">
-        <div class="case-top">
-          <span class="case-number">CASO 03</span>
-          <span class="case-status case-status-progress">En implementación</span>
-        </div>
-        <div class="case-sector">Peritajes y gestión de siniestros</div>
-        <h3>Estudio ByA</h3>
-        <div class="case-project">Sistema interno a medida</div>
-        <p>Estamos desarrollando un sistema adaptado a sus procesos para organizar documentación y seguimiento operativo. Es una implementación en curso, construida alrededor de la dinámica propia del estudio.</p>
-        <a class="case-source" href="https://www.peritajesbya.com/" target="_blank" rel="noopener noreferrer" aria-label="Conocer Estudio ByA, abre en una pestaña nueva">
-          Conocer la empresa
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-      </article>
-    </div>
-
-    <div class="cases-note fade-in">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-      <span>Los rubros se describen a partir de información pública. Los alcances corresponden al trabajo realizado por Pragma, sin estimaciones ni métricas no verificadas.</span>
-    </div>
-  </div>
-</section>
-
-<!-- CASES CTA -->
-<section class="cases-cta" aria-label="Conversar sobre un proceso">
-  <div class="container">
-    <div class="cases-cta-box fade-in">
-      <div class="cases-cta-copy">
-        <h3>¿Hay un proceso que hoy depende de planillas, mensajes o seguimiento manual?</h3>
-        <p>Conversemos sobre cómo funciona hoy y si una herramienta a medida puede darle orden sin forzar a tu equipo a trabajar de otra manera.</p>
+        <form class="contact-form" name="pragma-contact" method="post" action="/gracias/" data-netlify="true" netlify-honeypot="bot-field" aria-label="Consulta a Pragma">
+          <p hidden><label>Dejá este campo vacío <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <input type="hidden" name="page_path" value="/">
+          <input type="hidden" name="utm_source">
+          <input type="hidden" name="utm_medium">
+          <input type="hidden" name="utm_campaign">
+          <div class="field-pair">
+            <label>Nombre<input name="name" required maxlength="100" autocomplete="name"></label>
+            <label>Empresa<input name="company" required maxlength="120" autocomplete="organization"></label>
+          </div>
+          <div class="field-pair">
+            <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+            <label>Teléfono (opcional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+          </div>
+          <label>¿Qué te interesa?
+            <select name="interest">
+              <option value="">Elegí una opción</option>
+              <option value="siniestros">Gestión de siniestros y preinformes</option>
+              <option value="obras">Gestión de obras y documentos</option>
+              <option value="facturas">Facturas de proveedores</option>
+              <option value="crm">CRM y seguimiento comercial</option>
+              <option value="otro">Otro proceso</option>
+            </select>
+          </label>
+          <label>¿Cómo lo hacen hoy?<textarea name="message" required rows="4" maxlength="3000" aria-describedby="privacy-note"></textarea></label>
+          <p class="privacy-note" id="privacy-note">Uso tus datos para responder y dar seguimiento a esta consulta. Evitá incluir datos de clientes o expedientes.</p>
+          <button class="button button-primary" type="submit">Enviar consulta <span aria-hidden="true">↗</span></button>
+        </form>
       </div>
-      <a href="https://wa.me/5493513581965?text=Quiero%20ordenar%20un%20proceso%20de%20mi%20empresa" class="btn btn-primary" target="_blank" rel="noopener">
-        Quiero ordenar un proceso de mi empresa
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
+    </section>
+  </main>
 
-<!-- FOR WHO -->
-<section class="for-who section-pad" id="para-quien">
-  <div class="container">
-    <div class="section-header fade-in">
-      <div class="section-label">Para quién es</div>
-      <h2 class="section-title">Cuando la operación creció, pero las herramientas quedaron atrás.</h2>
-      <p class="for-who-intro">Trabajamos con empresas que ya tienen una forma propia de hacer las cosas y necesitan convertirla en un sistema más claro, trazable y fácil de sostener.</p>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="/" aria-label="Pragma, inicio"><span class="brand-mark" aria-hidden="true"></span><span>pragma<span class="brand-dot">.</span></span></a>
+      <p>Tomás Bacigalupo · Córdoba, Argentina</p>
+      <a href="/siniestros/">Demo para liquidadores <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="for-who-grid">
-      <div class="for-who-item fade-in">
-        <span class="for-who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></span>
-        <p>Empresas que operan con planillas.</p>
-      </div>
-      <div class="for-who-item fade-in" style="transition-delay:.06s">
-        <span class="for-who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg></span>
-        <p>Equipos que dependen de WhatsApp y memoria.</p>
-      </div>
-      <div class="for-who-item fade-in" style="transition-delay:.12s">
-        <span class="for-who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 6 7 .9-5 4.8 1.2 6.8L12 17.3l-6.2 3.2L7 13.7 2 8.9 9 8z"/></svg></span>
-        <p>Negocios con procesos propios que no encajan en software genérico.</p>
-      </div>
-      <div class="for-who-item fade-in" style="transition-delay:.18s">
-        <span class="for-who-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V10l8-5 8 5v11M9 21v-6h6v6"/></svg></span>
-        <p>PyMEs que necesitan ordenar ventas, administración o seguimiento interno.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq section-pad" id="faq">
-  <div class="container">
-    <div class="faq-img fade-in">
-      <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d4?w=800&q=85&fit=crop&auto=format" alt="Persona trabajando en computadora" loading="lazy" width="800" height="600">
-    </div>
-    <div class="faq-content">
-      <div class="section-header fade-in">
-        <div class="section-label">Preguntas frecuentes</div>
-        <h2 class="section-title">Todo lo que necesitás<br>saber antes de escribirnos</h2>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item fade-in">
-          <button class="faq-question">¿Cuánto cuesta?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-          <div class="faq-answer"><p>Trabajamos con precio cerrado por etapa, definiendo alcance, entregables y criterios de avance antes de empezar. La inversión depende del problema, la complejidad y el nivel de acompañamiento necesario.</p></div>
-        </div>
-        <div class="faq-item fade-in" style="transition-delay:.06s">
-          <button class="faq-question">¿Cuáles son los plazos?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-          <div class="faq-answer"><p>Depende del alcance. Un diagnóstico puede resolverse en pocos días; una primera versión de software a medida suele ir de 2 a 6 semanas, según procesos, usuarios e integraciones.</p></div>
-        </div>
-        <div class="faq-item fade-in" style="transition-delay:.12s">
-          <button class="faq-question">¿Qué rubros atienden?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-          <div class="faq-answer"><p>Trabajamos con PyMEs, estudios y empresas comerciales que tienen procesos propios, operación administrativa pesada o seguimiento interno difícil de ordenar con software genérico.</p></div>
-        </div>
-        <div class="faq-item fade-in" style="transition-delay:.18s">
-          <button class="faq-question">No sé qué necesito, ¿pueden ayudarme?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-          <div class="faq-answer"><p>Para eso existe el Diagnóstico Operativo. En 90 minutos mapeamos tu operación y te decimos exactamente qué automatizar primero y por qué.</p></div>
-        </div>
-        <div class="faq-item fade-in" style="transition-delay:.24s">
-          <button class="faq-question">¿Solo trabajan en Córdoba?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button>
-          <div class="faq-answer"><p>Tenemos base en Córdoba y trabajamos de forma remota con PyMEs de todo el país.</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA FINAL -->
-<section class="cta-final section-pad">
-  <div class="container">
-    <div class="cta-final-content fade-in">
-      <h2>¿Tu operación necesita una herramienta hecha a medida?</h2>
-      <p>Contanos qué parte de tu operación querés ordenar. La primera conversación es para entender el problema antes de hablar de una solución.</p>
-      <a href="https://wa.me/5493513581965?text=Quiero%20conversar%20sobre%20un%20proceso%20de%20mi%20empresa" class="btn btn-primary" target="_blank" rel="noopener">
-        Primera conversación operativa
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-    <div class="cta-final-img fade-in" style="transition-delay:.12s">
-      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=85&fit=crop&auto=format" alt="Equipo trabajando con laptops en oficina moderna" loading="lazy" width="800" height="600">
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-logo">pragma<span>.</span></div>
-    <div class="footer-links">
-      <a href="#servicios">Servicios</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#casos">Casos reales</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <div class="footer-copy">© 2026 Pragma · Córdoba, Argentina</div>
-  </div>
-</footer>
-
-<!-- JS -->
-<script>
-// Nav scroll
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
-
-// Intersection Observer — fade-in & steps
-const io=new IntersectionObserver((entries)=>{
-  entries.forEach((e,i)=>{
-    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
-  });
-},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.fade-in,.step').forEach(el=>io.observe(el));
-
-// FAQ accordion
-document.querySelectorAll('.faq-question').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const item=btn.parentElement,ans=item.querySelector('.faq-answer');
-    const open=item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-answer').style.maxHeight=null});
-    if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}
-  });
-});
-
-// Custom cursor
-const dot=document.querySelector('.cursor-dot');
-if(dot&&window.matchMedia('(pointer:fine)').matches){
-  document.addEventListener('mousemove',e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px'},{passive:true});
-  document.querySelectorAll('a,button').forEach(el=>{
-    el.addEventListener('mouseenter',()=>dot.style.transform='translate(-50%,-50%) scale(2.5)');
-    el.addEventListener('mouseleave',()=>dot.style.transform='translate(-50%,-50%) scale(1)');
-  });
-}
-</script>
+  </footer>
 </body>
 </html>

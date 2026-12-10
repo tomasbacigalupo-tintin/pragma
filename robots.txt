@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pragma-cba.netlify.app/sitemap.xml
+Sitemap: https://pragma-software.com.ar/sitemap.xml
