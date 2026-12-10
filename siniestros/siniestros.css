@@ -1,0 +1,336 @@
+.claims-page {
+  color-scheme: light;
+  --claims-paper: var(--paper, #f7f7ef);
+  --claims-surface: var(--white, #fff);
+  --claims-ink: var(--ink, #19241f);
+  --claims-muted: var(--muted, #53645a);
+  --claims-forest: var(--forest, #192f28);
+  --claims-green: #205943;
+  --claims-lime: var(--accent, #c7f36e);
+  --claims-lime-hover: #b5e653;
+  --claims-soft: #e4ede2;
+  --claims-line: var(--line, #d9e0d6);
+  --claims-demo-border: #d0dad4;
+  --claims-demo-background: #eaf0ea;
+  --claims-warm: #f2e5d5;
+  --claims-warm-ink: #753d1f;
+  --claims-focus: #215aab;
+  --claims-font: var(--font-body, Inter, "Segoe UI", system-ui, sans-serif);
+  --claims-display: var(--font-display, var(--claims-font));
+  background: var(--claims-paper);
+  color: var(--claims-ink);
+  font: 100%/1.55 var(--claims-font);
+  margin: 0;
+}
+.claims-page *, .claims-page *::before, .claims-page *::after { box-sizing: border-box; }
+:where(.claims-page) :is(h1, h2, h3, p, dd) { margin: 0; }
+:where(.claims-page) a { color: inherit; }
+:where(.claims-page) button { font: inherit; }
+.claims-page [hidden] { display: none !important; }
+.claims-page :focus-visible { outline: 3px solid var(--claims-focus); outline-offset: 4px; }
+.claims-page section[id] { scroll-margin-top: 2rem; }
+.claims-shell { width: min(74rem, 100% - 5rem); margin-inline: auto; }
+.claims-skip-link {
+  position: absolute;
+  inset-block-start: .75rem;
+  inset-inline-start: .75rem;
+  transform: translateY(-150%);
+  z-index: 2;
+  padding: .55rem .8rem;
+  background: var(--claims-surface);
+}
+.claims-skip-link:focus { transform: translateY(0); }
+
+.claims-site-header { border-bottom: 1px solid var(--claims-line); }
+.claims-header-inner, .claims-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.35rem; }
+.claims-header-inner { min-height: 5rem; }
+.claims-page .brand { align-self: center; }
+.claims-brand-period { color: var(--claims-green); }
+.claims-site-header nav { display: flex; gap: clamp(1rem, 3.4vw, 2.6rem); }
+.claims-site-header nav a {
+  text-decoration: none;
+  font-weight: 620;
+  color: var(--claims-muted);
+  font-size: .95rem;
+}
+.claims-site-header nav a:hover, .claims-text-link:hover { color: var(--claims-green); text-decoration: underline; text-underline-offset: .22em; }
+a.claims-button, button.claims-button {
+  display: inline-flex;
+  min-height: 2.95rem;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  padding: .6rem .95rem;
+  text-decoration: none;
+  font-size: .93rem;
+  font-weight: 680;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.claims-button-primary { color: var(--claims-forest); background: var(--claims-lime); }
+.claims-button-primary:hover { background: var(--claims-lime-hover); }
+.claims-button-outline { color: var(--claims-ink); background: transparent; border-color: #9eafa6; }
+.claims-button-outline:hover { background: var(--claims-soft); border-color: var(--claims-green); }
+.claims-text-link {
+  font-size: .93rem;
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+.claims-text-link span { margin-inline-start: .2rem; }
+
+.claims-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+  gap: clamp(2rem, 5.2vw, 5.6rem);
+  align-items: center;
+  padding-block: clamp(3.25rem, 8vw, 7.4rem);
+}
+.claims-eyebrow {
+  font-weight: 700;
+  letter-spacing: .075em;
+  font-size: .76rem;
+  text-transform: uppercase;
+  color: var(--claims-green);
+  margin-bottom: 1rem;
+}
+.claims-page h1, .claims-case-layout h2, .claims-pilot-card h2 { font-family: var(--claims-display); text-wrap: balance; }
+.claims-page h1 {
+  font-size: clamp(3rem, 5.75vw, 5.5rem);
+  line-height: 1.01;
+  letter-spacing: -.08em;
+  font-weight: 730;
+}
+.claims-page h1 span { display: block; color: var(--claims-green); }
+.claims-hero-lead {
+  margin-top: 1.3rem;
+  font-size: clamp(1.04rem, 1.55vw, 1.24rem);
+  max-width: 35rem;
+  line-height: 1.55;
+  color: var(--claims-muted);
+}
+.claims-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .95rem 1.2rem;
+  margin-top: 1.7rem;
+}
+
+.claims-demo {
+  background:
+    radial-gradient(circle at 90% 6%, #e0eae2 0, transparent 62%),
+    var(--claims-demo-background);
+  border: 1px solid var(--claims-demo-border);
+  border-radius: 1.4rem;
+  padding: clamp(.7rem, 2vw, 1.45rem);
+}
+.claims-demo-window {
+  background: var(--claims-surface);
+  border: 1px solid var(--claims-demo-border);
+  border-radius: .85rem;
+  box-shadow: 0 15px 36px rgba(30, 55, 47, .09);
+  min-width: 0;
+}
+.claims-demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  padding: 1.15rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--claims-line);
+}
+.claims-demo-kicker { font-size: .76rem; color: var(--claims-muted); line-height: 1.35; }
+.claims-demo-header h2 {
+  font-family: "Cascadia Mono", ui-monospace, monospace;
+  font-size: 1.1rem;
+  letter-spacing: -.04em;
+  line-height: 1.25;
+  margin-top: .2rem;
+}
+.claims-demo-label, .claims-status {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  font-size: .73rem;
+  font-weight: 680;
+  border-radius: 99rem;
+  padding: .24rem .56rem;
+  line-height: 1.3;
+}
+.claims-demo-label { color: var(--claims-green); background: var(--claims-soft); }
+.claims-demo-body { padding: 1.05rem 1.25rem; }
+.claims-demo-tabs {
+  display: flex;
+  gap: .15rem;
+  padding: .23rem;
+  border-radius: .53rem;
+  background: #eef2ee;
+  margin-bottom: 1.05rem;
+}
+.claims-demo-tabs button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--claims-muted);
+  font-size: .78rem;
+  font-weight: 650;
+  flex: 1 1 0;
+  min-height: 2.55rem;
+  padding: .25rem;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+.claims-demo-tabs button[aria-pressed="true"] {
+  background: var(--claims-surface);
+  border-color: var(--claims-line);
+  color: var(--claims-ink);
+  box-shadow: 0 1px 2px #162f2920;
+}
+.claims-demo-tabs button:hover:not([aria-pressed="true"]) { background: #e4ece5; }
+.claims-demo-panel { min-height: 14.1rem; }
+.claims-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+.claims-panel-heading h3 {
+  font-size: clamp(1.05rem, 1.55vw, 1.4rem);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  margin-top: .3rem;
+}
+.claims-status-due { background: var(--claims-warm); color: var(--claims-warm-ink); }
+.claims-status-ready { background: var(--claims-soft); color: var(--claims-green); }
+.claims-demo-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 0 0 .7rem;
+}
+.claims-demo-meta > div {
+  background: #f5f7f4;
+  border: 1px solid #e5ebe5;
+  border-radius: .45rem;
+  padding: .5rem .6rem;
+}
+.claims-demo-meta dt { color: var(--claims-muted); font-size: .72rem; }
+.claims-demo-meta dd { font-size: .87rem; font-weight: 640; line-height: 1.3; margin-top: .13rem; }
+.claims-demo-steps { padding: 0; margin: 0; list-style: none; }
+.claims-demo-steps li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.1rem;
+  padding-block: .25rem;
+  border-bottom: 1px solid #e5ebe5;
+  font-size: .83rem;
+  line-height: 1.3;
+}
+.claims-demo-steps li:last-child { border-bottom: 0; }
+.claims-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 1.1rem;
+  border-radius: 50%;
+  font-weight: 720;
+}
+.claims-marker-ok { background: var(--claims-soft); color: var(--claims-green); }
+.claims-marker-wait { background: var(--claims-warm); color: var(--claims-warm-ink); }
+.claims-waiting-label { margin-left: auto; color: var(--claims-warm-ink); font-weight: 640; font-size: .71rem; }
+.claims-demo-footer {
+  border-top: 1px solid var(--claims-line);
+  padding: .7rem 1.25rem;
+  font-size: .72rem;
+  color: var(--claims-muted);
+}
+.claims-draft, .claims-draft-intro { color: var(--claims-muted); font-size: .84rem; margin-bottom: .8rem; }
+.claims-draft { background: #f5f7f4; border-left: 2px solid var(--claims-green); padding: .6rem .7rem; }
+.claims-draft p + p { margin-top: .25rem; }
+.claims-demo-generate {
+  min-height: 2.65rem;
+  background: var(--claims-soft);
+  color: var(--claims-forest);
+  border-color: #c5d9cd;
+  font-size: .82rem;
+}
+.claims-demo-generate:hover { background: #d7e7dc; }
+.claims-demo-feedback { color: var(--claims-green); font-size: .78rem; margin-top: .45rem; }
+.claims-demo-feedback:empty { display: none; }
+
+.claims-details-section { padding-block: clamp(3rem, 6vw, 5.9rem); background: var(--claims-surface); border-block: 1px solid var(--claims-line); }
+.claims-case-layout { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); gap: clamp(1.8rem, 8vw, 8rem); }
+.claims-case-layout h2, .claims-pilot-card h2 {
+  text-align: left;
+  text-wrap: pretty;
+  font-weight: 730;
+  font-size: clamp(2.2rem, 4.1vw, 3.65rem);
+  line-height: 1.065;
+  letter-spacing: -.065em;
+}
+.claims-case-layout p:not(.claims-eyebrow), .claims-pilot-card p:not(.claims-eyebrow) { color: var(--claims-muted); }
+.claims-case-layout h2 + p, .claims-pilot-card h2 + p { margin-top: 1rem; max-width: 36rem; }
+.claims-features { list-style: none; margin: 0; padding: 0; }
+.claims-features li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: .85rem;
+  align-items: start;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--claims-line);
+}
+.claims-features li:first-child { border-top: 1px solid var(--claims-line); }
+.claims-feature-icon {
+  display: grid;
+  place-items: center;
+  border-radius: .45rem;
+  height: 2.5rem;
+  color: var(--claims-green);
+  background: var(--claims-soft);
+  line-height: 1;
+  font-size: 1.35rem;
+}
+.claims-features h3 { color: var(--claims-ink); font-size: 1rem; font-weight: 700; }
+.claims-features p { margin-top: .15rem; }
+.claims-pilot { padding-block: clamp(2.25rem, 6vw, 5rem); }
+.claims-pilot-card {
+  background: var(--claims-soft);
+  border: 1px solid var(--claims-demo-border);
+  border-radius: 1.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.6rem 3.5rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+.claims-pilot-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; }
+.claims-pilot-actions p { font-size: .8rem; }
+.claims-site-footer { border-top: 1px solid var(--claims-line); }
+.claims-footer-inner { min-height: 5rem; }
+
+@media (max-width: 60rem) {
+  .claims-hero { gap: 1.9rem; }
+  .claims-shell { width: min(100% - 3rem, 74rem); }
+  .claims-waiting-label { display: none; }
+}
+@media (max-width: 46rem) {
+  .claims-shell { width: 100%; padding-inline: 1.2rem; }
+  .claims-hero, .claims-case-layout, .claims-pilot-card { grid-template-columns: minmax(0, 1fr); }
+  .claims-header-inner { min-height: 4.4rem; }
+  .claims-site-header nav { display: none; }
+  .claims-page h1 { text-wrap: initial; font-size: clamp(2.75rem, 9.6vw, 4.4rem); }
+  .claims-hero { padding-block: 2.7rem 3rem; }
+  .claims-pilot-card { align-items: start; }
+}
+@media (max-width: 23rem) {
+  .claims-shell { padding-inline: .9rem; }
+  .claims-demo-header, .claims-demo-body, .claims-demo-footer { padding-inline: .8rem; }
+  .claims-demo-tabs button { font-size: .73rem; }
+}
