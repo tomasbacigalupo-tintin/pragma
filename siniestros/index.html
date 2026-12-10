@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7ef">
+  <meta name="theme-color" content="#f4f5f1">
   <title>Software para estudios liquidadores de siniestros | Pragma</title>
-  <meta name="description" content="Seguí expedientes, controlá plazos y prepará preinformes con los datos del caso. Conocé el software a medida de Pragma para estudios liquidadores de siniestros.">
+  <meta name="description" content="Software de Pragma para seguir expedientes, controlar plazos y generar preinformes desde la documentación del siniestro.">
   <link rel="canonical" href="https://pragma-software.com.ar/siniestros/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="Pragma">
   <meta property="og:title" content="Gestión de siniestros para estudios liquidadores">
-  <meta property="og:description" content="Abrí un expediente de ejemplo y prepará un preinforme para revisar. Software a medida de Pragma, desde Córdoba.">
+  <meta property="og:description" content="Gestión de expedientes, plazos y preinformes para estudios liquidadores. Demo de Pragma con datos ficticios.">
   <meta property="og:url" content="https://pragma-software.com.ar/siniestros/">
-  <meta property="og:image" content="https://pragma-software.com.ar/images/equipo-pragma-20261209.jpg">
+  <meta property="og:image" content="https://pragma-software.com.ar/images/pragma-plano-operativo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/siniestros/siniestros.css">
   <script src="/contacto.js" defer></script>
@@ -27,12 +27,12 @@
   <a class="claims-skip-link" href="#contenido">Saltar al contenido</a>
   <header class="claims-site-header">
     <div class="claims-shell claims-header-inner">
-      <a class="brand" href="/" aria-label="Pragma, inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>pragma<span class="claims-brand-period">.</span></span></a>
+      <a class="brand" href="/" aria-label="Pragma, inicio"><span class="brand-mark" aria-hidden="true"></span><span>PRAGMA<span class="brand-dot">.</span></span></a>
       <nav aria-label="Navegación de la página">
         <a href="#caso">Caso real</a>
         <a href="#piloto">Cómo empezar</a>
       </nav>
-      <a class="claims-button claims-button-outline" href="/?interes=siniestros&amp;origen=siniestros#consulta">Pedir demo <span aria-hidden="true">↗</span></a>
+      <a class="claims-button claims-button-outline" href="/?interes=siniestros&amp;origen=siniestros#consulta">Solicitar demo <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
@@ -41,10 +41,10 @@
       <div class="claims-hero-copy">
         <p class="claims-eyebrow">Para estudios liquidadores</p>
         <h1 id="titulo">Del expediente <span>al preinforme.</span></h1>
-        <p class="claims-hero-lead">Seguí cada siniestro, encontrá lo que falta y prepará el borrador del informe con la información que tu equipo ya cargó.</p>
+        <p class="claims-hero-lead">Seguimiento de expedientes, documentación y plazos. El preinforme se genera con los datos del siniestro y queda listo para revisión interna.</p>
         <div class="claims-actions">
-          <a class="claims-button claims-button-primary" href="/?interes=siniestros&amp;origen=siniestros#consulta">Pedí una demo de 25 min <span aria-hidden="true">↗</span></a>
-          <a class="claims-text-link" href="#ejemplo">Explorá un caso <span aria-hidden="true">↓</span></a>
+          <a class="claims-button claims-button-primary" href="/?interes=siniestros&amp;origen=siniestros#consulta">Solicitar demo de 25 min <span aria-hidden="true">↗</span></a>
+          <a class="claims-text-link" href="#ejemplo">Explorar un expediente <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
@@ -111,7 +111,7 @@
                 </div>
                 <span class="claims-status claims-status-ready" id="draft-status" hidden>En revisión</span>
               </div>
-              <p id="draft-intro" class="claims-draft-intro">Usá los datos cargados del expediente para preparar el borrador.</p>
+              <p id="draft-intro" class="claims-draft-intro">El borrador se prepara con los datos registrados en el expediente.</p>
               <div class="claims-draft" id="draft" hidden>
                 <p>El acta de inspección y las fotos quedaron incorporadas. El Equipo Automotor tiene pendiente validar el presupuesto de reparación.</p>
               </div>
@@ -120,7 +120,7 @@
               <p class="claims-demo-feedback" id="demo-feedback" role="status"></p>
             </section>
           </div>
-          <p class="claims-demo-footer">Simulación con datos ficticios. Las acciones se ven solo en esta página.</p>
+          <p class="claims-demo-footer">La simulación funciona dentro de esta página.</p>
         </div>
       </section>
     </section>
@@ -128,38 +128,34 @@
     <section class="claims-details-section" id="caso" aria-labelledby="titulo-caso">
       <div class="claims-shell claims-case-layout">
         <div>
-          <p class="claims-eyebrow">Un trabajo real de Pragma</p>
-          <h2 id="titulo-caso">Ya lo hicimos para un estudio liquidador.</h2>
+          <p class="claims-eyebrow">Caso de implementación</p>
+          <h2 id="titulo-caso">Un sistema interno para un estudio liquidador.</h2>
           <p>Desarrollamos su sistema interno para recibir expedientes desde una aseguradora, seguir plazos, consultar métricas y generar documentos desde los datos del caso.</p>
         </div>
         <ul class="claims-features" aria-label="Qué puede resolver el sistema">
           <li>
-            <span class="claims-feature-icon" aria-hidden="true">≡</span>
-            <div><h3>El expediente en un lugar</h3><p>Responsable, documentación, inspecciones y novedades reunidos en la misma ficha.</p></div>
+            <div><h3>Documentación por expediente</h3><p>Responsable, documentación, inspecciones y novedades reunidos en la misma ficha.</p></div>
           </li>
           <li>
-            <span class="claims-feature-icon" aria-hidden="true">◷</span>
-            <div><h3>Vencimientos a la vista</h3><p>Consultá qué vence, qué falta y quién sigue cada caso.</p></div>
+            <div><h3>Plazos y responsables</h3><p>Cada expediente muestra su vencimiento, los pendientes y el responsable.</p></div>
           </li>
           <li>
-            <span class="claims-feature-icon" aria-hidden="true">↳</span>
-            <div><h3>Documentos listos para revisar</h3><p>Prepará el borrador con los datos del expediente y la plantilla que usa tu equipo.</p></div>
+            <div><h3>Documentos listos para revisar</h3><p>El sistema prepara el borrador con los datos del expediente y la plantilla del estudio.</p></div>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="claims-pilot claims-shell" id="piloto" aria-labelledby="titulo-piloto">
-      <div class="claims-pilot-card">
+    <section class="claims-pilot" id="piloto" aria-labelledby="titulo-piloto">
+      <div class="claims-shell claims-pilot-card">
         <div>
           <p class="claims-eyebrow">Cómo empezar</p>
           <h2 id="titulo-piloto">Un ramo, un equipo, una plantilla.</h2>
-          <p>En 25 minutos vemos un expediente de ejemplo y me contás cómo lo llevan ustedes. Si encontramos un paso que vale la pena simplificar, podemos probarlo con un piloto acotado.</p>
+          <p>En una demo de 25 minutos recorremos un expediente de ejemplo y revisamos cómo trabaja el estudio. Si hay un paso que conviene simplificar, definimos el alcance de un piloto.</p>
         </div>
         <div class="claims-pilot-actions">
           <a class="claims-button claims-button-primary" href="/?interes=siniestros&amp;origen=siniestros#consulta">Coordinar una demo <span aria-hidden="true">↗</span></a>
-          <a class="claims-text-link" href="https://wa.me/5493513581965?text=Hola%20Tom%C3%A1s%2C%20me%20interesa%20ver%20la%20demo%20de%20gesti%C3%B3n%20de%20siniestros.">Escribime por WhatsApp</a>
-          <p>Tomás Bacigalupo · Pragma · Córdoba</p>
+          <a class="claims-text-link" href="https://wa.me/5493513581965?text=Hola%20Pragma%2C%20me%20interesa%20ver%20la%20demo%20de%20gesti%C3%B3n%20de%20siniestros.">Contactar por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -167,7 +163,7 @@
 
   <footer class="claims-site-footer">
     <div class="claims-shell claims-footer-inner">
-      <a class="brand" href="/" aria-label="Pragma, inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>pragma<span class="claims-brand-period">.</span></span></a>
+      <a class="brand" href="/" aria-label="Pragma, inicio"><span class="brand-mark" aria-hidden="true"></span><span>PRAGMA<span class="brand-dot">.</span></span></a>
       <a class="claims-text-link" href="/">Volver a Pragma <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
