@@ -31,6 +31,7 @@
         <a href="#casos">Implementaciones</a>
         <a href="#proceso">Método</a>
         <a href="/alianzas/" data-preserve-campaign>Alianzas</a>
+        <a href="/cloud/" data-preserve-campaign>Pragma Cloud</a>
       </nav>
       <a class="button button-header" href="#consulta">Contacto <span aria-hidden="true">↗</span></a>
     </div>
@@ -103,6 +104,12 @@
       </div>
     </section>
 
+    <section class="shell utility" aria-labelledby="cloud-title">
+      <h2 id="cloud-title">Pragma Cloud</h2>
+      <p>Estamos preparando un servicio de alojamiento y operación para aplicaciones web. Si estás por publicar una app o querés delegar su operación, podés sumarte a la validación.</p>
+      <a class="text-link" href="/cloud/" data-preserve-campaign>Conocer Pragma Cloud <span aria-hidden="true">↗</span></a>
+    </section>
+
     <section id="faq" class="shell faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Preguntas frecuentes</h2>
       <div>
@@ -116,7 +123,7 @@
       <div class="shell contact-inner">
         <div class="contact-copy">
           <h2 id="contact-title">Hablemos de<br>tu proyecto.</h2>
-          <p>Contanos qué proceso necesitan ordenar y qué herramientas usan hoy. Así podemos preparar una primera conversación con un caso concreto.</p>
+          <p id="contact-intro">Contanos qué proceso necesitan ordenar y qué herramientas usan hoy. Así podemos preparar una primera conversación con un caso concreto.</p>
           <a class="button button-inverse" id="whatsapp" href="https://wa.me/5493513581965?text=Hola%2C%20equipo%20de%20Pragma.%20Quiero%20consultarles%20por%20un%20proceso%20de%20mi%20empresa." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
         <form class="contact-form" name="pragma-contact" method="post" action="/gracias/" data-netlify="true" netlify-honeypot="bot-field" aria-label="Consulta a Pragma">
@@ -127,7 +134,7 @@
           <input type="hidden" name="utm_campaign">
           <div class="field-pair">
             <label>Nombre<input name="name" required maxlength="100" autocomplete="name"></label>
-            <label>Empresa<input name="company" required maxlength="120" autocomplete="organization"></label>
+            <label><span id="company-label">Empresa</span><input name="company" required maxlength="120" autocomplete="organization"></label>
           </div>
           <div class="field-pair">
             <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
@@ -141,10 +148,12 @@
               <option value="facturas">Facturas de proveedores</option>
               <option value="crm">CRM y seguimiento comercial</option>
               <option value="alianzas">Colaboración entre consultoras</option>
+              <option value="cloud-autoservicio">Pragma Cloud · Autoservicio</option>
+              <option value="cloud-administrado">Pragma Cloud · Administrado</option>
               <option value="otro">Otro proceso</option>
             </select>
           </label>
-          <label>¿Qué necesitan resolver?<textarea name="message" required rows="4" maxlength="3000" aria-describedby="privacy-note"></textarea></label>
+          <label><span id="message-label">¿Qué necesitan resolver?</span><textarea name="message" required rows="4" maxlength="3000" aria-describedby="privacy-note"></textarea></label>
           <p class="privacy-note" id="privacy-note">Usamos tus datos para responder y dar seguimiento a esta consulta. Evitá incluir datos de clientes o expedientes.</p>
           <button class="button button-primary" type="submit">Enviar consulta <span aria-hidden="true">↗</span></button>
         </form>

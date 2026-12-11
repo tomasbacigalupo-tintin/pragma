@@ -22,6 +22,7 @@ if (contactForm) {
     obras: "/obras/",
     facturas: "/facturas/",
     alianzas: "/alianzas/",
+    cloud: "/cloud/",
   };
   const whatsappMessages = {
     siniestros: "Hola, Pragma. Nos interesa ver la demo para liquidadores de siniestros.",
@@ -29,20 +30,43 @@ if (contactForm) {
     facturas: "Hola, Pragma. Queremos conversar sobre el ingreso de facturas de proveedores.",
     crm: "Hola, Pragma. Queremos conversar sobre nuestro CRM.",
     alianzas: "Hola, Pragma. Queremos conversar sobre una colaboración en un proyecto de desarrollo.",
+    "cloud-autoservicio": "Hola, Pragma. Me interesa la lista de espera de Pragma Cloud Autoservicio.",
+    "cloud-administrado": "Hola, Pragma. Quiero consultar por el alojamiento administrado de Pragma Cloud.",
   };
   const interest = currentUrl.searchParams.get("interes");
   const origin = currentUrl.searchParams.get("origen");
   const interestField = contactForm.elements.namedItem("interest");
+  const contactIntro = document.getElementById("contact-intro");
+  const messageLabel = document.getElementById("message-label");
+  const defaultIntro = contactIntro.textContent;
+  const defaultMessageLabel = messageLabel.textContent;
+  const whatsapp = document.getElementById("whatsapp");
+  const defaultWhatsappUrl = whatsapp.href;
   if (Array.from(interestField.options).some((option) => option.value === interest)) {
     interestField.value = interest;
   }
   contactForm.elements.namedItem("page_path").value = Object.hasOwn(originPaths, origin) ? originPaths[origin] : "/";
   for (const [key, value] of campaign) contactForm.elements.namedItem(key).value = value;
 
-  if (Object.hasOwn(whatsappMessages, interest)) {
-    const whatsapp = document.getElementById("whatsapp");
-    const destination = new URL(whatsapp.href);
-    destination.searchParams.set("text", whatsappMessages[interest]);
+  const updateContact = () => {
+    const selectedInterest = interestField.value;
+    const isWaitlist = selectedInterest === "cloud-autoservicio";
+    const isCloud = isWaitlist || selectedInterest === "cloud-administrado";
+    contactForm.elements.namedItem("company").required = !isCloud;
+    document.getElementById("company-label").textContent = isCloud ? "Empresa (opcional)" : "Empresa";
+    contactIntro.textContent = isWaitlist
+      ? "Anotá tu aplicación para la futura beta de Pragma Cloud. Te vamos a contactar por este correo si tu app encaja con la etapa de prueba."
+      : isCloud
+        ? "Contanos cómo alojan hoy la aplicación y qué parte de la operación les gustaría delegar."
+        : defaultIntro;
+    messageLabel.textContent = isCloud ? "¿Qué aplicación querés alojar?" : defaultMessageLabel;
+
+    const destination = new URL(defaultWhatsappUrl);
+    if (Object.hasOwn(whatsappMessages, selectedInterest)) {
+      destination.searchParams.set("text", whatsappMessages[selectedInterest]);
+    }
     whatsapp.href = destination.href;
-  }
+  };
+  interestField.addEventListener("change", updateContact);
+  updateContact();
 }
