@@ -4,6 +4,12 @@
 [build.processing]
   ignore_html_forms = false
 
+[[redirects]]
+  from = "/cloud/"
+  to = "/"
+  status = 301
+  force = true
+
 # Headers para performance y seguridad
 [[headers]]
   for = "/*"

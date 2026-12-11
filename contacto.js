@@ -22,6 +22,7 @@ if (contactForm) {
     obras: "/obras/",
     facturas: "/facturas/",
     alianzas: "/alianzas/",
+    desarrollo: "/desarrollo/",
     cloud: "/cloud/",
   };
   const whatsappMessages = {
@@ -38,6 +39,8 @@ if (contactForm) {
   const interestField = contactForm.elements.namedItem("interest");
   const contactIntro = document.getElementById("contact-intro");
   const messageLabel = document.getElementById("message-label");
+  const contactTitle = document.getElementById("contact-title");
+  const defaultTitle = contactTitle.innerHTML;
   const defaultIntro = contactIntro.textContent;
   const defaultMessageLabel = messageLabel.textContent;
   const whatsapp = document.getElementById("whatsapp");
@@ -52,13 +55,17 @@ if (contactForm) {
     const selectedInterest = interestField.value;
     const isWaitlist = selectedInterest === "cloud-autoservicio";
     const isCloud = isWaitlist || selectedInterest === "cloud-administrado";
+    const isDevelopment = selectedInterest && !isCloud;
     contactForm.elements.namedItem("company").required = !isCloud;
     document.getElementById("company-label").textContent = isCloud ? "Empresa (opcional)" : "Empresa";
     contactIntro.textContent = isWaitlist
       ? "Anotá tu aplicación para la futura beta de Pragma Cloud. Te vamos a contactar por este correo si tu app encaja con la etapa de prueba."
       : isCloud
         ? "Contanos cómo alojan hoy la aplicación y qué parte de la operación les gustaría delegar."
-        : defaultIntro;
+        : isDevelopment
+          ? "Contanos qué proceso necesitan ordenar y qué herramientas usan hoy."
+          : defaultIntro;
+    contactTitle.innerHTML = isDevelopment ? "Hablemos de<br>tu proyecto." : defaultTitle;
     messageLabel.textContent = isCloud ? "¿Qué aplicación querés alojar?" : defaultMessageLabel;
 
     const destination = new URL(defaultWhatsappUrl);

@@ -1,0 +1,90 @@
+.cloud-page {
+  --cloud-ink: #0a1121;
+  --cloud-blue: #2548db;
+  --cloud-light: #edf1ff;
+  --cloud-muted: #4d5b73;
+  background: #f8faff;
+  color: var(--cloud-ink);
+  font-family: Geist, system-ui, sans-serif;
+}
+.cloud-page .shell { width: min(100% - 3rem, 1180px); }
+.cloud-page h1, .cloud-page h2, .cloud-page h3 { font-family: inherit; }
+.cloud-header, .cloud-hero, .cloud-footer { background: var(--cloud-ink); color: #fff; }
+.cloud-header { border-bottom: 1px solid #263047; }
+.cloud-header-inner, .cloud-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.cloud-header-inner { min-height: 76px; }
+.cloud-brand { display: inline-flex; align-items: center; gap: .65rem; white-space: nowrap; font-size: 1.34rem; font-weight: 700; letter-spacing: -.05em; text-decoration: none; }
+.cloud-brand-accent { color: #aebeff; margin-left: .18em; }
+.cloud-header nav, .cloud-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.55rem; font-size: .92rem; }
+.cloud-header nav a, .cloud-footer nav a { color: #d5ddef; text-decoration: none; }
+.cloud-header nav a:hover, .cloud-footer nav a:hover { color: #fff; text-decoration: underline; }
+.cloud-hero { overflow: hidden; }
+.cloud-hero-inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 590px; }
+.cloud-hero-copy { position: relative; z-index: 1; padding: 5rem 0; }
+.cloud-kicker { display: flex; align-items: center; gap: .58rem; color: #cad6ff; font: 500 .78rem/1.5 "IBM Plex Mono", monospace; letter-spacing: .045em; text-transform: uppercase; }
+.cloud-kicker span { width: .5rem; height: .5rem; border-radius: 50%; background: #91a8ff; box-shadow: 0 0 .65rem #7392ff80; }
+.cloud-hero h1 { font-size: clamp(3.9rem, 7.15vw, 6.95rem); font-weight: 700; letter-spacing: -.064em; line-height: .95; margin: 1rem 0 1.4rem; }
+.cloud-hero h1 span { color: #88a1ff; }
+.cloud-hero-copy > p:not(.cloud-kicker) { max-width: 37ch; color: #c9d4e7; font-size: clamp(1.09rem, 1.6vw, 1.25rem); line-height: 1.55; }
+.cloud-hero-image { position: absolute; inset: 0 min(-1.5rem, calc((1180px - 100vw) / 2)) 0 42%; }
+.cloud-hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: 57% center; }
+.cloud-hero-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0a1121 0%, #0a1121e8 6%, #0a11213c 29%, transparent 52%); }
+.cloud-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.9rem; }
+.cloud-button { display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem 1rem; border-radius: .55rem; border: 1px solid transparent; font-weight: 650; line-height: 1.3; min-height: 46px; text-decoration: none; }
+.cloud-button-primary { background: #b6c7ff; color: #0a1534; }
+.cloud-button-primary:hover { background: #d2ddff; }
+.cloud-button-subtle { border-color: #727f9b; color: #fff; background: #0a112175; }
+.cloud-button-subtle:hover { background: #243456; }
+.cloud-button-dark { background: var(--cloud-ink); color: #fff; }
+.cloud-button-dark:hover { background: #283b67; }
+.cloud-plans, .cloud-platform { padding-block: clamp(3.3rem, 7vw, 6.3rem); }
+.cloud-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: 1.85rem; }
+.cloud-section-heading > p { max-width: 33ch; color: var(--cloud-muted); }
+.cloud-page h2 { font-size: clamp(2.4rem, 5.3vw, 4.1rem); line-height: 1; letter-spacing: -.068em; }
+.cloud-plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+.cloud-plan { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.4rem, 4vw, 2.6rem); border: 1px solid #d7def0; border-radius: .9rem; background: #fff; }
+.cloud-plan-managed { background: var(--cloud-light); }
+.cloud-plan h3 { font-size: clamp(1.8rem, 3.6vw, 2.55rem); letter-spacing: -.055em; }
+.cloud-plan h3 + p { color: var(--cloud-muted); max-width: 44ch; margin: .6rem 0 1.55rem; }
+.cloud-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; font-size: .92rem; color: var(--cloud-muted); }
+.cloud-price strong { color: var(--cloud-ink); font-size: clamp(1.8rem, 3.4vw, 2.75rem); letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+.cloud-plan ul { list-style: none; padding: 1rem 0 1.55rem; margin: 1rem 0 0; border-top: 1px solid #d8dfee; width: 100%; }
+.cloud-plan li { padding: .32rem 0 .32rem 1.1rem; position: relative; }
+.cloud-plan li::before { content: ""; width: .32rem; height: .32rem; background: var(--cloud-blue); border-radius: 50%; position: absolute; left: 0; top: calc(.32rem + .6em); }
+.cloud-plan .cloud-button { margin-top: auto; }
+.cloud-plan .cloud-button-primary { background: var(--cloud-blue); color: #fff; }
+.cloud-plan .cloud-button-primary:hover { background: #1938bd; }
+.cloud-platform { border-top: 1px solid #d7def0; background: #ecf0fa; }
+.cloud-platform dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-block: 2rem 0; }
+.cloud-platform dl div { border-top: 1px solid #aebbd2; padding-top: 1rem; }
+.cloud-platform dt { font-size: 1.25rem; font-weight: 650; letter-spacing: -.025em; }
+.cloud-platform dd { margin: .55rem 0 0; color: var(--cloud-muted); }
+.cloud-page .contact { background: #172e73; }
+.cloud-page .contact-form { color: var(--cloud-ink); background: #f8faff; border-radius: .9rem; padding: clamp(1.15rem, 3vw, 2rem); }
+.cloud-page .contact-form input:not([type="hidden"]), .cloud-page .contact-form select, .cloud-page .contact-form textarea { background: #fff; color: var(--cloud-ink); border: 1px solid #9aa8c2; border-radius: .45rem; }
+.cloud-page .contact-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--cloud-blue); outline-offset: 2px; }
+.cloud-page .contact-form .privacy-note { color: var(--cloud-muted); }
+.cloud-page .contact :is(button, .button) { border-radius: .55rem; }
+.cloud-page .contact-copy p { color: #e0e8ff; }
+.cloud-footer-inner { min-height: 100px; padding-block: 1.4rem; flex-wrap: wrap; }
+.cloud-footer-inner > p { color: #b9c6db; font-size: .9rem; }
+@media (max-width: 780px) {
+  .cloud-hero-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cloud-hero-copy { padding: 3rem 0 1.25rem; }
+  .cloud-hero-image { position: relative; inset: auto; margin-inline: -1.5rem; }
+  .cloud-hero-image img { aspect-ratio: 16 / 8; height: auto; object-position: center 69%; }
+  .cloud-hero-image::after { background: linear-gradient(180deg, #0a1121 0%, transparent 32%); }
+  .cloud-break { display: none; }
+  .cloud-hero h1 { font-size: clamp(3.1rem, 10vw, 5.5rem); max-width: 12ch; }
+}
+@media (max-width: 620px) {
+  .cloud-header-inner { flex-wrap: wrap; padding-block: .8rem; gap: .75rem; }
+  .cloud-header nav { order: 3; width: 100%; gap: .45rem 1.1rem; }
+  .cloud-plan-grid, .cloud-platform dl { grid-template-columns: minmax(0, 1fr); }
+  .cloud-footer-inner { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 370px) {
+  .cloud-page .shell { width: min(100% - 2rem, 1180px); }
+  .cloud-hero-image { margin-inline: -1rem; }
+  .cloud-header nav { font-size: .86rem; gap: .45rem .75rem; }
+}
