@@ -35,6 +35,9 @@ if (contactForm) {
     "cloud-administrado": "Hola, Pragma. Quiero consultar por el alojamiento administrado de Pragma Cloud.",
   };
   const interest = currentUrl.searchParams.get("interes");
+  const planNames = { vps: "VPS Administrado", plus: "VPS Administrado Plus" };
+  const planKey = currentUrl.searchParams.get("plan");
+  const plan = Object.hasOwn(planNames, planKey) ? planNames[planKey] : "";
   const origin = currentUrl.searchParams.get("origen");
   const interestField = contactForm.elements.namedItem("interest");
   const contactIntro = document.getElementById("contact-intro");
@@ -47,6 +50,10 @@ if (contactForm) {
   const defaultWhatsappUrl = whatsapp.href;
   if (Array.from(interestField.options).some((option) => option.value === interest)) {
     interestField.value = interest;
+  }
+  const messageField = contactForm.elements.namedItem("message");
+  if (plan && interest === "cloud-administrado" && !messageField.value) {
+    messageField.value = `Me interesa cotizar ${plan}.\n`;
   }
   contactForm.elements.namedItem("page_path").value = Object.hasOwn(originPaths, origin) ? originPaths[origin] : "/";
   for (const [key, value] of campaign) contactForm.elements.namedItem(key).value = value;
@@ -71,6 +78,9 @@ if (contactForm) {
     const destination = new URL(defaultWhatsappUrl);
     if (Object.hasOwn(whatsappMessages, selectedInterest)) {
       destination.searchParams.set("text", whatsappMessages[selectedInterest]);
+    }
+    if (plan && selectedInterest === "cloud-administrado") {
+      destination.searchParams.set("text", `Hola, Pragma. Quiero cotizar ${plan} para mi aplicación.`);
     }
     whatsapp.href = destination.href;
   };
