@@ -17,10 +17,6 @@
   <meta property="og:description" content="Servidores virtuales para agencias y empresas. Consultá recursos, operación y condiciones de alta.">
   <meta property="og:url" content="https://pragma-software.com.ar/">
   <meta property="og:image" content="https://pragma-software.com.ar/images/cloud-infraestructura.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/cloud.css">
   <script type="application/ld+json">
   {
@@ -51,78 +47,54 @@
   <script defer src="/marca/motion.js"></script>
   <script src="/contacto.js" defer></script>
 </head>
-<body class="cloud-page">
-  <a class="skip-link" href="#contenido">Ir al contenido</a>
-  <header class="cloud-header">
-    <div class="shell cloud-header-inner">
-      <a class="cloud-brand" href="/" aria-label="Pragma Cloud, inicio"><img src="/marca/marca.png" alt="" width="34" height="34"><span>Pragma<span class="cloud-brand-accent">Cloud</span></span></a>
-      <nav aria-label="Principal">
-        <a href="#modalidades">Modalidades</a>
-        <a href="#plataforma">Plataforma</a>
-        <a href="/desarrollo/" data-preserve-campaign>Desarrollo</a>
-      </nav>
-      <a class="cloud-button cloud-button-subtle" href="#consulta">Contacto <span aria-hidden="true">↗</span></a>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="wordmark" href="/" aria-label="Pragma Cloud, inicio"><img src="/marca/marca.png" alt="" width="36" height="36">Pragma<span>Cloud</span></a>
+      <nav aria-label="Principal"><a href="#modalidades">Planes VPS</a><a href="#plataforma">Servicio</a></nav>
+      <a class="top-action" href="#consulta">Contactar <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-
   <main id="contenido" tabindex="-1">
-    <section class="cloud-hero" aria-labelledby="hero-title">
-      <div class="shell cloud-hero-inner">
-        <div class="cloud-hero-copy">
-          <p class="cloud-kicker"><span aria-hidden="true"></span> Infraestructura administrada</p>
-          <h1 id="hero-title">Servidores para<br class="cloud-break"> tu aplicación<span>.</span></h1>
-          <p>Un servidor virtual para tu proyecto, con despliegues, monitoreo y respaldo a cargo de Pragma. Contanos qué necesitás alojar y recibí una cotización con recursos y fecha de alta.</p>
-          <div class="cloud-actions">
-            <a class="cloud-button cloud-button-primary" href="/?interes=cloud-administrado&amp;origen=cloud#consulta">Cotizar mi servidor <span aria-hidden="true">↗</span></a>
-            <a class="cloud-button cloud-button-subtle" href="#modalidades">Ver modalidades <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-        <div class="cloud-hero-image" aria-hidden="true">
-          <img src="/marca/rack.png" width="888" height="620" alt="" fetchpriority="high"><canvas data-rack width="888" height="620" hidden></canvas>
-        </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="/images/cloud-infraestructura.jpg" width="1536" height="1024" fetchpriority="high" alt="">
+      <div class="shell hero-inner">
+        <p class="eyebrow"><i aria-hidden="true"></i> Hosting VPS administrado</p>
+        <h1 id="hero-title">Tu aplicación.<br><em>Su propio servidor.</em></h1>
+        <p class="pitch">Dale a tu app un servidor con los recursos que necesita. Nosotros nos ocupamos del despliegue, el monitoreo y las copias de seguridad.</p>
+        <a class="cta lime" href="#modalidades">Comparar planes <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-
-    <section class="cloud-plans shell" id="modalidades" aria-labelledby="plans-title">
-      <div class="cloud-section-heading">
-        <h2 id="plans-title">Elegí tu servidor.</h2>
-        <p>Precios de referencia en USD. La propuesta confirma la región, los recursos, los impuestos aplicables y el importe en pesos antes de contratar.</p>
-      </div>
-      <div class="cloud-plan-grid">
-        <article class="cloud-plan">
-          <h3>VPS Administrado</h3>
-          <p>Para una aplicación web o un portal interno.</p>
-          <p class="cloud-price"><strong>USD 149</strong> <span>/ mes</span></p>
-          <ul><li>2 vCPU compartidas y 4 GiB de RAM</li><li>80 GiB de almacenamiento SSD</li><li>Alta estándar desde USD 249</li></ul>
-          <a class="cloud-button cloud-button-primary" href="/?interes=cloud-administrado&amp;origen=cloud&amp;plan=vps#consulta">Cotizar Administrado ↗</a>
+    <section class="plans shell" id="modalidades" aria-labelledby="plans-title">
+      <div class="section-intro"><h2 id="plans-title">Elegí tu VPS.</h2><p>Dos tamaños de servidor con administración en español. Podés comparar la cuota mensual y el costo de puesta en marcha antes de consultar.</p></div>
+      <div class="plan-grid">
+        <article class="plan"><div class="plan-head"><div><h3>Administrado</h3><p>Para una aplicación web o un portal interno.</p></div><span class="plan-icon" aria-hidden="true">▰</span></div>
+          <p class="rate"><small>USD</small> <strong>149</strong><span>/ mes</span></p>
+          <dl class="specs"><div><dt>Procesador</dt><dd>2 vCPU<small>compartidas</small></dd></div><div><dt>Memoria</dt><dd>4 GiB<small>RAM</small></dd></div><div><dt>Disco</dt><dd>80 GiB<small>SSD</small></dd></div></dl>
+          <div class="initial"><span>Alta desde USD 249</span><b>Primer mes + alta desde USD 398</b></div>
+          <a class="cta ink" data-select-plan="vps" href="/?interes=cloud-administrado&amp;origen=cloud&amp;plan=vps#consulta">Cotizar Administrado <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="cloud-plan cloud-plan-managed">
-          <h3>VPS Administrado Plus</h3>
-          <p>Para una aplicación que necesita más memoria o capacidad de cómputo.</p>
-          <p class="cloud-price"><strong>USD 289</strong> <span>/ mes</span></p>
-          <ul><li>4 vCPU compartidas y 8 GiB de RAM</li><li>160 GiB de almacenamiento SSD</li><li>Alta estándar desde USD 449</li></ul>
-          <a class="cloud-button cloud-button-dark" href="/?interes=cloud-administrado&amp;origen=cloud&amp;plan=plus#consulta">Cotizar Plus ↗</a>
+        <article class="plan plus"><div class="plan-head"><div><h3>Administrado Plus</h3><p>Para una app que necesita más memoria y disco.</p></div><span class="plan-icon" aria-hidden="true">▰▰</span></div>
+          <p class="rate"><small>USD</small> <strong>289</strong><span>/ mes</span></p>
+          <dl class="specs"><div><dt>Procesador</dt><dd>4 vCPU<small>compartidas</small></dd></div><div><dt>Memoria</dt><dd>8 GiB<small>RAM</small></dd></div><div><dt>Disco</dt><dd>160 GiB<small>SSD</small></dd></div></dl>
+          <div class="initial"><span>Alta desde USD 449</span><b>Primer mes + alta desde USD 738</b></div>
+          <a class="cta lime" data-select-plan="plus" href="/?interes=cloud-administrado&amp;origen=cloud&amp;plan=plus#consulta">Cotizar Plus <span aria-hidden="true">↗</span></a>
         </article>
-      </div>
+      </div><p class="footnote">Precios de referencia en USD. La cotización confirma el importe en pesos, los impuestos aplicables, la región y la fecha de alta.</p>
     </section>
-
-    <section class="cloud-platform" id="plataforma" aria-labelledby="platform-title">
-      <div class="shell">
-        <h2 id="platform-title">Cómo se da de alta tu servidor.</h2>
-        <dl>
-          <div><dt>Cotización</dt><dd>Indicá qué aplicación usás, cuánto ocupa y quién la opera hoy. Acordamos región, alcance, precio y plazo de entrega.</dd></div>
-          <div><dt>Copias y restauración</dt><dd>La propuesta detalla la frecuencia y retención de las copias. La puesta en marcha incluye una prueba de restauración.</dd></div>
-          <div><dt>Operación en español</dt><dd>En Administrado, Pragma se ocupa de la plataforma en horario hábil. Tu equipo conserva el desarrollo y la seguridad de su código.</dd></div>
-        </dl>
-      </div>
+    <section id="plataforma" class="service">
+      <div class="shell service-inner"><div class="service-art"><h2>Qué incluye<br>la operación.</h2><div class="rack" aria-hidden="true"><img src="/marca/rack.png" width="888" height="620" alt="" loading="lazy"><canvas data-rack width="888" height="620" hidden></canvas></div></div>
+      <dl class="scope"><div><dt>Despliegue de la aplicación</dt><dd>Revisamos tu stack, acordamos la región y dejamos por escrito el alcance y la fecha de entrega.</dd></div>
+      <div><dt>Copias y restauración</dt><dd>Definimos la frecuencia y la retención de las copias. La puesta en marcha incluye una prueba de restauración.</dd></div>
+      <div><dt>Monitoreo y soporte</dt><dd>Pragma opera la plataforma en horario hábil y te atiende en español. Tu equipo mantiene la aplicación y su código.</dd></div></dl></div>
     </section>
-
     <section id="consulta" class="contact" aria-labelledby="contact-title">
       <div class="shell contact-inner">
         <div class="contact-copy">
-          <h2 id="contact-title">Contanos sobre<br>tu aplicación.</h2>
-          <p id="contact-intro">Elegí una modalidad y contanos en qué etapa está tu app. Usamos la consulta para evaluar el alcance y coordinar los próximos pasos.</p>
-          <a class="button button-inverse" id="whatsapp" href="https://wa.me/5493513581965?text=Hola%2C%20equipo%20de%20Pragma.%20Quiero%20consultarles%20por%20un%20proceso%20de%20mi%20empresa." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <span aria-hidden="true">↗</span></a>
+          <h2 id="contact-title">Cotizá tu servidor.</h2>
+          <p id="contact-intro">Contanos qué querés alojar. Te respondemos por correo con los recursos, el precio final y la fecha de alta.</p>
+          <a class="whatsapp" id="whatsapp" href="https://wa.me/5493513581965?text=Hola%2C%20equipo%20de%20Pragma.%20Quiero%20consultarles%20por%20un%20servidor%20administrado." target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
         <form class="contact-form" name="pragma-contact" method="post" action="/gracias/" data-netlify="true" netlify-honeypot="bot-field" aria-label="Consulta a Pragma">
           <p hidden><label>Dejá este campo vacío <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -132,17 +104,17 @@
           <input type="hidden" name="utm_campaign">
           <div class="field-pair">
             <label>Nombre<input name="name" required maxlength="100" autocomplete="name"></label>
-            <label><span id="company-label">Empresa</span><input name="company" required maxlength="120" autocomplete="organization"></label>
+            <label><span id="company-label">Empresa (opcional)</span><input name="company" maxlength="120" autocomplete="organization"></label>
           </div>
           <div class="field-pair">
             <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
             <label>Teléfono (opcional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
           </div>
-          <label>Tipo de consulta
+          <label id="interest-wrap" hidden>Tipo de consulta
             <select name="interest">
               <option value="">Elegí una opción</option>
               <option value="cloud-autoservicio">Pragma Cloud · Autoservicio</option>
-              <option value="cloud-administrado">Pragma Cloud · Administrado</option>
+              <option value="cloud-administrado" selected>Pragma Cloud · Administrado</option>
               <option value="siniestros">Gestión de siniestros y preinformes</option>
               <option value="obras">Gestión de obras y documentos</option>
               <option value="facturas">Facturas de proveedores</option>
@@ -151,17 +123,18 @@
               <option value="otro">Otro proceso</option>
             </select>
           </label>
-          <label><span id="message-label">¿Qué necesitan resolver?</span><textarea name="message" required rows="4" maxlength="3000" aria-describedby="privacy-note"></textarea></label>
-          <p class="privacy-note" id="privacy-note">Usamos tus datos para responder y dar seguimiento a esta consulta. Evitá incluir datos de clientes o expedientes.</p>
-          <button class="button button-primary" type="submit">Enviar consulta <span aria-hidden="true">↗</span></button>
+          <label id="plan-wrap">Plan VPS<select name="plan"><option value="">Ayudame a elegir</option><option value="vps">VPS Administrado · USD 149 / mes</option><option value="plus">VPS Administrado Plus · USD 289 / mes</option></select></label>
+          <label><span id="message-label">¿Qué aplicación querés alojar?</span><textarea name="message" required rows="4" maxlength="3000" aria-describedby="privacy-note"></textarea></label>
+          <p class="privacy-note" id="privacy-note">Usamos tus datos para responder a esta consulta.</p>
+          <button class="cta ink" type="submit">Solicitar cotización <span aria-hidden="true">↗</span></button>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="cloud-footer">
-    <div class="shell cloud-footer-inner">
-      <a class="cloud-brand" href="/" aria-label="Pragma Cloud, inicio"><img src="/marca/marca.png" alt="" width="30" height="30"><span>Pragma<span class="cloud-brand-accent">Cloud</span></span></a>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="/" aria-label="Pragma Cloud, inicio"><img src="/marca/marca.png" alt="" width="30" height="30">Pragma<span>Cloud</span></a>
       <p>Córdoba, Argentina</p>
       <nav id="casos" aria-label="Pragma y redes">
         <a href="/desarrollo/" data-preserve-campaign>Desarrollo a medida</a>

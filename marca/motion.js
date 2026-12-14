@@ -13,8 +13,14 @@
     const { instance } = await WebAssembly.instantiate(await bytes.arrayBuffer());
     const { frame, geometry, memory } = instance.exports;
     const palette = ["","#556e62","#30483e","#abc5ad","#c7f566","#20352e","#e7eee0"];
-    const started = performance.now();
+    let started;
     function draw(now) {
+      if (reduced.matches) {
+        canvas.hidden = true;
+        canvas.parentElement.classList.remove("rendered");
+        return;
+      }
+      started ??= now;
       const t = Math.min(4.6,(now-started)/1000);
       const n = frame(t);
       const points = new Float32Array(memory.buffer,geometry(),n*10);
@@ -32,6 +38,15 @@
       canvas.parentElement.classList.add("rendered");
       if(t<4.6 && !reduced.matches) requestAnimationFrame(draw);
     }
-    requestAnimationFrame(draw);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        requestAnimationFrame(draw);
+      });
+      observer.observe(canvas.parentElement);
+    } else {
+      requestAnimationFrame(draw);
+    }
   } catch { /* The printed rack is already visible. */ }
 })();
