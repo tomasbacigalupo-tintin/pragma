@@ -37,7 +37,8 @@ if (contactForm) {
   const interest = currentUrl.searchParams.get("interes");
   const planNames = { vps: "VPS Administrado", plus: "VPS Administrado Plus" };
   const planKey = currentUrl.searchParams.get("plan");
-  const plan = Object.hasOwn(planNames, planKey) ? planNames[planKey] : "";
+  const planField = contactForm.elements.namedItem("plan");
+  if (Object.hasOwn(planNames, planKey)) planField.value = planKey;
   const origin = currentUrl.searchParams.get("origen");
   const interestField = contactForm.elements.namedItem("interest");
   const contactIntro = document.getElementById("contact-intro");
@@ -51,10 +52,6 @@ if (contactForm) {
   if (Array.from(interestField.options).some((option) => option.value === interest)) {
     interestField.value = interest;
   }
-  const messageField = contactForm.elements.namedItem("message");
-  if (plan && interest === "cloud-administrado" && !messageField.value) {
-    messageField.value = `Me interesa cotizar ${plan}.\n`;
-  }
   contactForm.elements.namedItem("page_path").value = Object.hasOwn(originPaths, origin) ? originPaths[origin] : "/";
   for (const [key, value] of campaign) contactForm.elements.namedItem(key).value = value;
 
@@ -63,17 +60,22 @@ if (contactForm) {
     const isWaitlist = selectedInterest === "cloud-autoservicio";
     const isCloud = isWaitlist || selectedInterest === "cloud-administrado";
     const isDevelopment = selectedInterest && !isCloud;
+    document.getElementById("interest-wrap").hidden = !isDevelopment && !isWaitlist;
+    document.getElementById("plan-wrap").hidden = selectedInterest !== "cloud-administrado";
+    planField.disabled = selectedInterest !== "cloud-administrado";
+    contactForm.querySelector('button[type="submit"]').firstChild.textContent = isDevelopment || isWaitlist ? "Enviar consulta " : "Solicitar cotización ";
+    const plan = planNames[planField.value];
     contactForm.elements.namedItem("company").required = !isCloud;
     document.getElementById("company-label").textContent = isCloud ? "Empresa (opcional)" : "Empresa";
     contactIntro.textContent = isWaitlist
       ? "Anotá tu aplicación para la futura beta de Pragma Cloud. Te vamos a contactar por este correo si tu app encaja con la etapa de prueba."
       : isCloud
-        ? "Contanos cómo alojan hoy la aplicación y qué parte de la operación les gustaría delegar."
+        ? defaultIntro
         : isDevelopment
           ? "Contanos qué proceso necesitan ordenar y qué herramientas usan hoy."
           : defaultIntro;
     contactTitle.innerHTML = isDevelopment ? "Hablemos de<br>tu proyecto." : defaultTitle;
-    messageLabel.textContent = isCloud ? "¿Qué aplicación querés alojar?" : defaultMessageLabel;
+    messageLabel.textContent = isDevelopment ? "¿Qué necesitan resolver?" : defaultMessageLabel;
 
     const destination = new URL(defaultWhatsappUrl);
     if (Object.hasOwn(whatsappMessages, selectedInterest)) {
@@ -85,5 +87,19 @@ if (contactForm) {
     whatsapp.href = destination.href;
   };
   interestField.addEventListener("change", updateContact);
+  planField.addEventListener("change", updateContact);
+  for (const link of document.querySelectorAll("[data-select-plan]")) {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      interestField.value = "cloud-administrado";
+      planField.value = link.dataset.selectPlan;
+      contactForm.elements.namedItem("page_path").value = originPaths.cloud;
+      updateContact();
+      history.replaceState(null, "", link.href);
+      document.getElementById("consulta").scrollIntoView();
+      contactForm.elements.namedItem("name").focus({ preventScroll: true });
+    });
+  }
   updateContact();
 }
